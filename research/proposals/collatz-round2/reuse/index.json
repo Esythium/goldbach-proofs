@@ -1,0 +1,1277 @@
+{
+  "L-collatz-spine-close": {
+    "module": "Conjectures.Collatz.SpineClose",
+    "theorem": "Conjectures.Collatz.SpineClose",
+    "sha256": "2c6443a08aeb051a27f95589bdc49cf02bbdf96afd22961c27b4d506fea77c8c",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/SpineClose.lean#L5",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/SpineClose.lean",
+    "statement": "by\n  classical\n  exact ((let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; ∀ x : ℕ, x ≥ 1 → ∃ i j : ℕ, i < j ∧ Tn i x = Tn j x) → (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; ¬ ∃ x k : ℕ, x > 2 ∧ k > 0 ∧ Tn k x = x) → (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; ∀ x : ℕ, x ≥ 1 → ∃ k : ℕ, Tn k x = 1))",
+    "statement_sha256": "83db75c1487466c1b1673839b5b70e89f06b898527e265356efe719d1e6133ec",
+    "route_id": "collatz-spine",
+    "role": "conditional",
+    "plain_statement": {
+      "zh": "【难度：简单】在正整数上使用快捷映射 T，偶数减半，奇数 x 变为 (3x+1)/2，第 0 步取起点。假设对每个正起点，都有自然数时刻 i<j 使两次轨道值相同。另假设不存在整数 y>2 和正步数 k 使 y 走 k 步又回到 y。证明对每个正起点 x 都有一个自然数时刻使轨道值等于 1。允许零步，重复时刻及到达时刻都可随 x 变化。两项假设只在此蕴含式内使用。",
+      "en": "[Difficulty: simple] Let T halve even numbers and send odd x to (3x+1)/2. Assume every positive orbit repeats at times i<j, and no integer y>2 returns to y in a positive number of steps. Prove that for every positive seed x some natural time k has Tᵏx=1. Times can depend on x and time zero is allowed."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-basin-time-order": {
+    "module": "Conjectures.Collatz.BasinTimeOrder",
+    "theorem": "Conjectures.Collatz.BasinTimeOrder",
+    "sha256": "7328a0bde85e981691cc99a88a40ec77935e24970d2ce7e0bdd134329ab18f82",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/BasinTimeOrder.lean#L5",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/BasinTimeOrder.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let R : ℕ → ℕ → Prop := fun x t => ∃ k : ℕ, Tn k x = t; ∀ x a b : ℕ, R x a → R x b → R a b ∨ R b a)",
+    "statement_sha256": "83ac1acede750c4588cbb0fcf8033c26517e10332b75caf830802e13b0f60482",
+    "route_id": "collatz-basin",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：简单】在含 0 的自然数上，快捷 Collatz 映射 T 在偶数处除以 2，在奇数 n 处取 (3n+1)/2。若从 x 出发经过有限次迭代能得到 a，就称 x 访问 a，允许迭代 0 次。对任意自然数 x、a、b，假设 x 既访问 a 又访问 b。证明从 a 出发能访问 b，或从 b 出发能访问 a。两次访问可以同时发生，也不要求是首次访问。",
+      "en": "[Difficulty: simple] On the naturals including 0, the shortcut Collatz map T halves even inputs and sends odd n to (3n+1)/2. Say x visits a if some finite iterate of x is a, allowing zero steps. For any natural x,a,b, if x visits both a and b, prove that a visits b or b visits a. The two visits can coincide and need not be first visits."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-basin-odd-clock": {
+    "module": "Conjectures.Collatz.BasinOddClock",
+    "theorem": "Conjectures.Collatz.BasinOddClock",
+    "sha256": "949d003707c4f94807ca74e5bddeafed1d37bd09a480ce321c41f2c2bb725bf9",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/BasinOddClock.lean#L5",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/BasinOddClock.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let C : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else 3 * x + 1; let Cn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => C y) k; ∀ x t j : ℕ, t % 2 = 1 → Cn j x = t → ∃ k : ℕ, k ≤ j ∧ Tn k x = t)",
+    "statement_sha256": "ad9072e6a79d6bc543386af9cd04dcaa36706b25e67f01aecdaab7b85bd7b0ad",
+    "route_id": "collatz-basin",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：中等】在自然数上定义普通 Collatz 映射 C 与快捷映射 T。遇到偶数时二者都除以 2，遇到奇数 n 时 C 取 3n+1，T 取 (3n+1)/2。对任意自然数起点 x、奇目标 t 与自然数 j，假设从 x 连续应用 C 恰好 j 次后得到 t。证明存在自然数 k≤j，使连续应用 T 恰好 k 次后也得到 t。两种计时均允许 0 步，且没有首次到达的要求。",
+      "en": "[Difficulty: medium] On natural numbers, the ordinary Collatz map C and the shortcut T both halve even inputs. At odd n, C gives 3n+1 and T gives (3n+1)/2. For any natural start x, odd target t and natural j, if C applied j times to x gives t, prove that T applied k times to x gives t for some natural k≤j. Allow zero steps and visits after the first."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-basin-bad-unit": {
+    "module": "Conjectures.Collatz.BasinBadUnit",
+    "theorem": "Conjectures.Collatz.BasinBadUnit",
+    "sha256": "addde46cd74db0690bde4c842d57aa4d108342d31eb5bb389714042135a43921",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/BasinBadUnit.lean#L5",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/BasinBadUnit.lean",
+    "statement": "by\n  classical\n  exact ((¬ (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; ∀ x : ℕ, x ≥ 1 → ∃ k : ℕ, Tn k x = 1)) → (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let R : ℕ → ℕ → Prop := fun x t => ∃ k : ℕ, Tn k x = t; ∃ t : ℕ, 0 < t ∧ t % 2 = 1 ∧ t % 3 ≠ 0 ∧ ¬ R t 1))",
+    "statement_sha256": "e47b710142155da81c40a1b10942e8ca840f4b836a76c6c27464b0aa2b9fbb2a",
+    "route_id": "collatz-basin",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：中等】设快捷 Collatz 映射 T 将偶数除以 2，将奇数 n 送至 (3n+1)/2。到达 1 指某个有限迭代值等于 1，允许第 0 步。假设并非每个正整数都能到达 1。证明存在正整数 t，使 t 为奇数、t 不被 3 整除，且从 t 出发的任何有限次迭代都不等于 1。目标 t 可以不同于最初的反例。不要求 t 最小，也不预设轨道有界或具有周期。",
+      "en": "[Difficulty: medium] The shortcut Collatz map T halves even inputs and sends odd n to (3n+1)/2. Reaching 1 allows any finite time including zero. Assume that some positive start never reaches 1. Prove there exists a positive odd t not divisible by 3 such that no iterate of t equals 1. It may differ from the initial counterexample. No minimality, boundedness or periodicity is assumed for t."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-basin-finite-prefix": {
+    "module": "Conjectures.Collatz.BasinFinitePrefix",
+    "theorem": "Conjectures.Collatz.BasinFinitePrefix",
+    "sha256": "dd5b51759f5dc13e9ad7aa5558d701c56592b20102c15396a0e72c31e230fb18",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/BasinFinitePrefix.lean#L5",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/BasinFinitePrefix.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let R : ℕ → ℕ → Prop := fun x t => ∃ k : ℕ, Tn k x = t; ∀ X : ℕ, ∃ H : ℕ, ∀ x : ℕ, 1 ≤ x → x ≤ X → (R x 1 ↔ ∃ k : ℕ, k ≤ H ∧ Tn k x = 1))",
+    "statement_sha256": "6137f15fe77997930e13b1688189f406272ac4be8dd0c877556fe6ebe373eeeb",
+    "route_id": "collatz-basin",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：简单】设快捷 Collatz 映射 T 在偶数处除以 2，在奇数 n 处取 (3n+1)/2。对每个自然数 X，证明存在一个自然数 H，使每个整数 1≤x≤X 都满足下述等价关系。从 x 出发最终能到 1，当且仅当存在自然数 k≤H 使 T 的第 k 次迭代值为 1。第 0 步也算访问，空前缀允许 X=0。期限 H 可依赖 X，在整个前缀中共用，不要求事先给出增长率。",
+      "en": "[Difficulty: simple] The shortcut Collatz map T halves evens and sends odd n to (3n+1)/2. For every natural X prove there exists a natural H such that for each integer 1≤x≤X, x eventually reaches 1 if and only if it reaches 1 at some natural time k≤H. Allow time zero and the empty prefix X=0. The deadline is common to the prefix and may depend on X, with no growth bound prescribed."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-basin-charge": {
+    "module": "Conjectures.Collatz.BasinCharge",
+    "theorem": "Conjectures.Collatz.BasinCharge",
+    "sha256": "4fb3f62f25aadb4f769bfc1ec31a1fa7cf2880a585585c2abb5b4ba5924e97d0",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/BasinCharge.lean#L5",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/BasinCharge.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let R : ℕ → ℕ → Prop := fun x t => ∃ k : ℕ, Tn k x = t; let cnt : ℕ → (ℕ → Prop) → ℕ := fun n p => (@Finset.filter ℕ p (fun i => Classical.propDecidable (p i)) (Finset.range n)).card; let hi : ℕ → ℕ → ℕ → ℕ → ℕ := fun t X l k => cnt k (fun j => ∃ i : ℕ, i < l ∧ R (X + 1 + j * l + i) t); let lo : ℕ → ℕ → ℕ → ℕ → ℕ := fun t X l k => cnt k (fun j => ∀ i : ℕ, i < l → R (X + 1 + j * l + i) t); let bad : ℕ → ℕ → ℕ → ℕ → ℕ := fun X l k h => cnt ((k - 1) * l) (fun j => ¬ ∀ i : ℕ, i < 2 * l → Tn h (X + 1 + j + i) = Tn h (X + 1 + j)); ∀ X l k h t : ℕ, 0 < t → 0 < l → t * 2 ^ h ≤ X → l * (hi t X l k - lo t X l k) ≤ l + bad X l k h)",
+    "statement_sha256": "8ddafcb3ac5b0f127d29386cf2920f1aed1889b21585fedb8038de7ab0e44bce",
+    "route_id": "collatz-basin",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：中等】快捷映射 T 将偶数除以 2，将奇数 n 送至 (3n+1)/2。取自然数 X,k,h 和正整数 ℓ,t，满足 t·2^h≤X。将 (X,X+kℓ] 分成 k 个连续等长格。若格内有起点最终访问 t，也有起点永不访问 t，称其混合，访问含 0 步。在末格以前的格子内，数出所有使 n 至 n+2ℓ−1 这 2ℓ 个起点经 h 步后终点不全相同的 n，记为 B。证明 ℓ 乘混合格数至多为 ℓ+B。k≤1 时 B=0。",
+      "en": "[Difficulty: medium] T halves evens and sends odd n to (3n+1)/2. For naturals X,k,h and positive integers ℓ,t with t·2^h≤X, split (X,X+kℓ] into k equal cells. Mixed cells contain visitors and nonvisitors to t, counting time zero. Count as B all n in cells before the last where n through n+2ℓ−1 do not all agree after h steps. B=0 for k≤1. Prove ℓ times the mixed count is at most ℓ+B."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-basin-cell-count": {
+    "module": "Conjectures.Collatz.BasinCellCount",
+    "theorem": "Conjectures.Collatz.BasinCellCount",
+    "sha256": "8e61c5950b264b61043df8e1148dddba59c552e9e101897482c61885284899de",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/BasinCellCount.lean#L11",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/BasinCellCount.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let R : ℕ → ℕ → Prop := fun x t => ∃ k : ℕ, Tn k x = t; let cnt : ℕ → (ℕ → Prop) → ℕ := fun n p => (@Finset.filter ℕ p (fun i => Classical.propDecidable (p i)) (Finset.range n)).card; let F : ℕ → ℕ → ℝ := fun t X => (cnt X (fun i => R (i + 1) t) : ℝ); let hi : ℕ → ℕ → ℕ → ℕ → ℕ := fun t X l k => cnt k (fun j => ∃ i : ℕ, i < l ∧ R (X + 1 + j * l + i) t); let lo : ℕ → ℕ → ℕ → ℕ → ℕ := fun t X l k => cnt k (fun j => ∀ i : ℕ, i < l → R (X + 1 + j * l + i) t); ∀ X l k t : ℕ, 0 < l → (lo t X l k : ℝ) * l ≤ F t (X + k * l) - F t X ∧ F t (X + k * l) - F t X ≤ (hi t X l k : ℝ) * l)",
+    "statement_sha256": "90a47f77631342b74151283ca8e6eb32c7b155ff245eb517e345eaa49724046d",
+    "route_id": "collatz-basin",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：中等】快捷映射 T 将偶数除以 2，将奇数 n 送至 (3n+1)/2。记 F(t,Y) 为 [1,Y] 中经有限次 T 迭代访问 t 的不同起点数，含第 0 步。对自然数 X,k,t 和正整数 ℓ，将 (X,X+kℓ] 中的整数按顺序分成 k 格，每格 ℓ 个。记 D 为所有起点都访问 t 的格数，U 为至少有一个起点访问 t 的格数。证明 Dℓ≤F(t,X+kℓ)−F(t,X)≤Uℓ。允许 k=0 和 t=0。",
+      "en": "[Difficulty: medium] T halves evens and sends odd n to (3n+1)/2. Let F(t,Y) count starts in [1,Y] ever visiting t, including time zero. For naturals X,k,t and a positive integer ℓ, split (X,X+kℓ] into k consecutive cells of ℓ integers. Let D count cells where all starts visit t and U cells where at least one does. Prove Dℓ≤F(t,X+kℓ)−F(t,X)≤Uℓ. Allow k=0 and t=0."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-basin-affine-step": {
+    "module": "Conjectures.Collatz.BasinAffineStep",
+    "theorem": "Conjectures.Collatz.BasinAffineStep",
+    "sha256": "4d912a1f2287193c7377fae7b98b4343ff284725d34b655ee59099b69645e956",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/BasinAffineStep.lean#L3",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/BasinAffineStep.lean",
+    "statement": "by\n  classical\n  exact (∀ (f : ℕ → ℝ) (X M : ℕ) (u v ε : ℝ), f 0 = 0 → 0 < M → M ≤ X → 0 ≤ ε → (∀ y : ℕ, y ≤ 2 * X → |f y - (u * y + v)| ≤ ε * M) → |(f (X + M) - f X) / M - f (2 * X) / (2 * (X : ℝ))| ≤ 3 * ε)",
+    "statement_sha256": "8adaaca94aa6882b21a26a5fe0ce43c077b46147cd2b11b783e38c15f97552d8",
+    "route_id": "collatz-basin",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：简单】取自然数 X,M 满足 0<M≤X，实数 u,v,ε 满足 ε≥0。令 f 是自然数上的实值函数，且 f(0)=0。假设在所有整数 0≤y≤2X 处，f(y) 与同一条直线 uy+v 的差的绝对值至多为 εM。证明区间 [X,X+M] 的平均增量 (f(X+M)−f(X))/M 与整个前缀的平均增量 f(2X)/(2X) 相差至多 3ε。不要求 f 单调。",
+      "en": "[Difficulty: simple] Let X,M be natural numbers with 0<M≤X, and u,v,ε real with ε≥0. Let f be real valued on the naturals with f(0)=0. Assume |f(y)−(uy+v)|≤εM at every integer 0≤y≤2X for the same line. Prove that (f(X+M)−f(X))/M and f(2X)/(2X) differ by at most 3ε in absolute value. No monotonicity of f is required."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-basin-gate-family": {
+    "module": "Conjectures.Collatz.BasinGateFamily",
+    "theorem": "Conjectures.Collatz.BasinGateFamily",
+    "sha256": "ab7a7190d0bd28a67e9cbd8ce9baeb9b10eaa51ecfac3a9247633cfa68b7ee17",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/BasinGateFamily.lean#L5",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/BasinGateFamily.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let R : ℕ → ℕ → Prop := fun x t => ∃ k : ℕ, Tn k x = t; let g : ℕ → ℕ := fun i => (4 ^ (3 * i + 2) - 1) / 3; Function.Injective g ∧ ∀ i : ℕ, 1 < g i ∧ g i % 2 = 1 ∧ g i % 3 ≠ 0 ∧ R (g i) 1 ∧ ∀ s : ℕ, 1 < s → s % 2 = 1 → R (g i) s → s = g i)",
+    "statement_sha256": "293f92995b260dfb2adfa1c5f79e14aef67749f08d866dbbef868500b147eb88",
+    "route_id": "collatz-basin",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：中等】对每个自然数 i≥0，令 gᵢ=(4^(3i+2)−1)/3。快捷 Collatz 映射 T 将偶数除以 2，将奇数 n 送至 (3n+1)/2。访问指经某个有限次数的 T 迭代到达，含 0 步。证明 i 不同时 gᵢ 也不同，每个 gᵢ 都是大于 1 且不被 3 整除的奇数，并且都访问 1。还要证明对任意大于 1 的奇数 s，若 gᵢ 访问 s，则 s=gᵢ。",
+      "en": "[Difficulty: medium] For each natural i≥0 put gᵢ=(4^(3i+2)−1)/3. The shortcut Collatz map T halves evens and sends odd n to (3n+1)/2. Visits allow any finite time including zero. Prove distinct indices have distinct values, each gᵢ is odd, greater than 1 and prime to 3, and each visits 1. For every odd s>1 prove that if gᵢ visits s then s=gᵢ."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-escape-parity-step": {
+    "module": "Conjectures.Collatz.EscapeParityStep",
+    "theorem": "Conjectures.Collatz.EscapeParityStep",
+    "sha256": "e0bbc5314ca0cb68326cf7f9ddb5f1dfa15671494bd90be824b1618a2de7030e",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/EscapeParityStep.lean#L4",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/EscapeParityStep.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; ∀ k u v : ℕ, u % 2 = v % 2 → Nat.ModEq (2 ^ k) (T u) (T v) → Nat.ModEq (2 ^ (k + 1)) u v)",
+    "statement_sha256": "40cc5a9af816f8c2f61f20e1bfb864a1da18846fa77d8501bf5d5edd35978dcb",
+    "route_id": "collatz-escape",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：简单】在非负整数上定义压缩 Collatz 映射 T。若 n 是偶数，则 T(n)=n/2，若 n 是奇数，则 T(n)=(3n+1)/2。任取非负整数 k、u、v，假设 u 与 v 的奇偶性相同，且 T(u) 与 T(v) 除以 2^k 的余数相同。证明 u 与 v 除以 2^(k+1) 的余数相同。这里 k 可以为 0，两个输入也可以相等。",
+      "en": "[Difficulty: simple] On nonnegative integers let the shortcut Collatz map be T(n)=n/2 for even n and T(n)=(3n+1)/2 for odd n. For any nonnegative integers k,u,v, suppose u,v have the same parity and T(u),T(v) have the same remainder modulo 2^k. Prove u,v have the same remainder modulo 2^(k+1). Allow k=0 and equal inputs."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-escape-entropy-root": {
+    "module": "Conjectures.Collatz.EscapeEntropyRoot",
+    "theorem": "Conjectures.Collatz.EscapeEntropyRoot",
+    "sha256": "c86aa086b0deb6d5aa50425431f5a961ca4523cadf6612c1393577065661a621",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/EscapeEntropyRoot.lean#L3",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/EscapeEntropyRoot.lean",
+    "statement": "by\n  classical\n  exact (∃! α : ℝ, 3 / 5 < α ∧ α < 5 / 8 ∧ Real.binEntropy α = α * Real.log 3)",
+    "statement_sha256": "c617782b5206e79b78094d968c272ef051a0fd6d653c33381eaac6f7d6b8660c",
+    "route_id": "collatz-escape",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：中等】对实数 0<p<1，令 H(p)=−p ln p−(1−p)ln(1−p)，所有对数都取自然对数。考虑二元熵曲线 H(p) 与直线 p ln 3 的交点。证明恰有一个实数 α 同时满足 3/5<α<5/8 和 H(α)=α ln 3。这里的开区间两端都不包含在内，唯一性只在指定区间中要求，也不要求给出交点的十进制近似。",
+      "en": "[Difficulty: medium] For real 0<p<1 define H(p)=−p ln p−(1−p)ln(1−p) with natural logarithms. Consider the intersections of the binary entropy curve H(p) with the line p ln 3. Prove there is exactly one real α with 3/5<α<5/8 and H(α)=α ln 3. Both endpoints are excluded. Uniqueness is required only on this interval and no decimal approximation is requested."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-escape-stirling": {
+    "module": "Conjectures.Collatz.EscapeStirling",
+    "theorem": "Conjectures.Collatz.EscapeStirling",
+    "sha256": "5842e5fdd9da9cf6d0f47bea8ae6965f52b45df9107938e51348c908d3518b74",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/EscapeStirling.lean#L37",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/EscapeStirling.lean",
+    "statement": "by\n  classical\n  exact (∀ k t : ℕ, 0 < t → t < k → let p : ℝ := (t : ℝ) / k; 11 / 20 ≤ p → p ≤ 5 / 8 → Real.log (k.choose t : ℝ) ≤ Real.log 2 - Real.log k / 2 + (k : ℝ) * Real.binEntropy p)",
+    "statement_sha256": "e5a8382c80441ec729d7579b6ad5951bcc49f7ac0746c69aefb06274721e3330",
+    "route_id": "collatz-escape",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：困难】任取满足 0<t<k 的整数 k、t，把 p=t/k 视为实数比值。假设 11/20≤p≤5/8，包括两个端点。记 C(k,t) 为从 k 个位置选择 t 个位置的二项式系数，H(p)=−p ln p−(1−p)ln(1−p)，其中 ln 为自然对数。证明对每一组满足上述条件的参数都有 ln C(k,t)≤ln 2−(ln k)/2+k H(p)。",
+      "en": "[Difficulty: hard] Take integers k,t with 0<t<k and let p=t/k be the real ratio. Assume 11/20≤p≤5/8, including both endpoints. Write C(k,t) for the number of ways to choose t positions from k, and H(p)=−p ln p−(1−p)ln(1−p) with natural logarithms. Prove ln C(k,t)≤ln 2−(ln k)/2+k H(p) for every such pair."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-escape-tail": {
+    "module": "Conjectures.Collatz.EscapeTail",
+    "theorem": "Conjectures.Collatz.EscapeTail",
+    "sha256": "f5973ffdc9346c7bf7c28b5eac8af81a0f4cb8332a1797cc8525d91acb4c6343",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/EscapeTail.lean#L4",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/EscapeTail.lean",
+    "statement": "by\n  classical\n  exact (∀ k t : ℕ, 11 * k ≤ 20 * t → t ≤ k → (∑ i ∈ Finset.range (k + 1 - t), (k.choose (t + i) : ℝ)) ≤ (11 / 2 : ℝ) * (k.choose t : ℝ))",
+    "statement_sha256": "f0553e56c5f41c6a809e2c000d9232917b8fb37d47aa597de5697943c2079d98",
+    "route_id": "collatz-escape",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：中等】用 C(k,j) 表示从 k 个位置中选取 j 个位置的二项式系数。任取非负整数 k、t，要求 11k≤20t 且 t≤k。把第 k 行二项式系数中下标从 t 到 k 的各项全部相加，包括首项 C(k,t) 和末项 C(k,k)。证明所得的和至多为 (11/2)·C(k,t)。当 t=k 时只计一次该项，也允许 k=t=0。",
+      "en": "[Difficulty: medium] Write C(k,j) for the binomial coefficient counting choices of j positions from k. For nonnegative integers k,t with 11k≤20t and t≤k, sum the terms of row k from index t through k, including C(k,t) and C(k,k). Prove the sum is at most (11/2)·C(k,t). If t=k there is only one term. The case k=t=0 is included."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-escape-power-visits": {
+    "module": "Conjectures.Collatz.EscapePowerVisits",
+    "theorem": "Conjectures.Collatz.EscapePowerVisits",
+    "sha256": "5ae4dadac9da267ba969aa52794c6aea692bc0eafc367da9465ba83e43eb6dda",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/EscapePowerVisits.lean#L3",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/EscapePowerVisits.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; ∀ β : ℝ, 0 < β → ∀ x : ℕ, x ≥ 1 → (∃ C : ℝ, 0 < C ∧ ∀ i : ℕ, 1 ≤ i → (Nat.cast (Tn i x) : ℝ) ^ β ≤ C * (i : ℝ)) → ∃ c : ℝ, 0 < c ∧ ∀ K : ℕ, ∃ k a : ℕ, ∃ I : Finset ℕ, K ≤ k ∧ (∀ i ∈ I, a ≤ Tn i x ∧ Tn i x < a + 2 ^ k) ∧ c * (2 : ℝ) ^ (β * (k : ℝ)) ≤ (I.card : ℝ))",
+    "statement_sha256": "f8ea36f8c28ff7f267dad3d389c4250b648ed961fbe0b6902c420c86da9c9b4d",
+    "route_id": "collatz-escape",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：中等】任取实数 β>0 与正整数 x。从 x₀=x 开始，偶数 n 下一步取 n/2，奇数 n 取 (3n+1)/2。假设存在实数 C>0，使每个整数 i≥1 都满足 (xᵢ)^β≤Ci。证明存在实数 c>0，使对任意整数 K≥0，都有非负整数 k≥K、a 及有限非负整数时刻集 I，满足 |I|≥c·2^(βk) 且每个 i∈I 都有 xᵢ∈[a,a+2^k)。不同时刻允许取相同值。",
+      "en": "[Difficulty: medium] Fix any real β>0 and positive integer x. From x₀=x send even n to n/2 and odd n to (3n+1)/2. Suppose some real C>0 gives (xᵢ)^β≤Ci for all integers i≥1. Prove some real c>0 works for every integer K≥0, with integers k≥K and a≥0 and a finite set I of nonnegative integer times such that |I|≥c·2^(βk) and xᵢ∈[a,a+2^k) for each i∈I. Values may repeat."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-escape-parity-code": {
+    "module": "Conjectures.Collatz.EscapeParityCode",
+    "theorem": "Conjectures.Collatz.EscapeParityCode",
+    "sha256": "19bc68ce690fe223241f5bec014bfb71ac264751bbed64f8b1ec3da67465e83e",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/EscapeParityCode.lean#L3",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/EscapeParityCode.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let W : ℕ → ℕ → Finset ℕ := fun n x => (Finset.range n).filter (fun i => Tn i x % 2 = 1); ∀ k a : ℕ, Set.InjOn (W k) (Set.Ico a (a + 2 ^ k)))",
+    "statement_sha256": "82c2f31f32f2fee9a418010c806ed6e8129e0febe24ca9036af84bc08865203e",
+    "route_id": "collatz-escape",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：中等】对非负整数 n，压缩 Collatz 映射 T 在偶数时取 n/2，在奇数时取 (3n+1)/2。记 T^0(n)=n。对任意非负整数 k、a，给每个 n 编码为集合 W(k,n)，其中恰好包含那些满足 0≤i<k 且 T^i(n) 为奇数的整数位置 i。证明半开区间 [a,a+2^k) 内两个非负整数若有相同编码就必相等。窗口左端可以任意平移。",
+      "en": "[Difficulty: medium] For nonnegative n let T(n)=n/2 if even and (3n+1)/2 if odd, with T^0(n)=n. For nonnegative integers k,a let W(k,n) consist of exactly the integers i with 0≤i<k and T^i(n) odd. Prove any two nonnegative integers in [a,a+2^k) with equal codes W are equal. The left endpoint need not be a multiple of 2^k."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-escape-cutoff": {
+    "module": "Conjectures.Collatz.EscapeCutoff",
+    "theorem": "Conjectures.Collatz.EscapeCutoff",
+    "sha256": "9655365d6484427a3340c3ab0e44b0e6138ef7785d895b114ac48eb2ceb5c08b",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/EscapeCutoff.lean#L114",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/EscapeCutoff.lean",
+    "statement": "by\n  classical\n  exact (∀ α : ℝ, (3 / 5 < α ∧ α < 5 / 8 ∧ Real.binEntropy α = α * Real.log 3) → let β : ℝ := α * Real.log 3 / Real.log 2; let γ : ℝ := Real.log 3 / (2 * (Real.log 3 - (Real.log (1 - α) - Real.log α))); ∀ k : ℕ, 64 ≤ k → let W : ℝ := (2 : ℝ) ^ (β * (k : ℝ)) * (k : ℝ) ^ (-γ); ∃ t : ℕ, 11 * k ≤ 20 * t ∧ t ≤ k ∧ (3 : ℝ) ^ t ≤ W ∧ (k.choose t : ℝ) ≤ (10 / 3 : ℝ) * W)",
+    "statement_sha256": "ee05a88973510befe4424ec3358c7770d05d1f496f7651750fcba3800e11d17d",
+    "route_id": "collatz-escape",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：困难】取任意实数 3/5<α<5/8 满足 −α ln α−(1−α)ln(1−α)=α ln 3。令 β=α ln 3/ln 2，D=ln 3−ln(1−α)+ln α，γ=ln 3/(2D)。对每个整数 k≥64，记 W=2^(βk)·k^(−γ)。证明存在同一个非负整数 t 满足 11k≤20t、t≤k、3^t≤W 及 C(k,t)≤10W/3，其中 C 为二项式系数，ln 为自然对数。",
+      "en": "[Difficulty: hard] Take any real 3/5<α<5/8 with −α ln α−(1−α)ln(1−α)=α ln 3. Put β=α ln 3/ln 2, D=ln 3−ln(1−α)+ln α and γ=ln 3/(2D). For each integer k≥64 set W=2^(βk)·k^(−γ). Prove there is a nonnegative integer t satisfying all four bounds 11k≤20t, t≤k, 3^t≤W and C(k,t)≤10W/3. Here C denotes binomial coefficients and ln the natural logarithm."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-escape-large-layers": {
+    "module": "Conjectures.Collatz.EscapeLargeLayers",
+    "theorem": "Conjectures.Collatz.EscapeLargeLayers",
+    "sha256": "c87dbe58a2cd5345c1fc8cd4a84ad0180427958c64485c774b0d2ae0f8530b2c",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/EscapeLargeLayers.lean#L188",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/EscapeLargeLayers.lean",
+    "statement": "by\n  classical\n  exact (let S : ℕ → ℕ := fun k => ∑ s ∈ Finset.range (k + 1), min (k.choose s) (2 * 3 ^ s); ∀ α : ℝ, (3 / 5 < α ∧ α < 5 / 8 ∧ Real.binEntropy α = α * Real.log 3) → let β : ℝ := α * Real.log 3 / Real.log 2; let γ : ℝ := Real.log 3 / (2 * (Real.log 3 - (Real.log (1 - α) - Real.log α))); ∀ k : ℕ, 64 ≤ k → (S k : ℝ) ≤ 20 * (2 : ℝ) ^ (β * (k : ℝ)) * (k : ℝ) ^ (-γ))",
+    "statement_sha256": "fa52a3313b26bf50f198c3564648f8e621cd2a4bf5cc530a8a976e7ba526f03f",
+    "route_id": "collatz-escape",
+    "role": "endpoint",
+    "plain_statement": {
+      "zh": "【难度：中等】对任意实数 3/5<α<5/8 满足 −α ln α−(1−α)ln(1−α)=α ln 3，取 β=α ln 3/ln 2 及 γ=ln 3/[2(ln 3−ln(1−α)+ln α)]，其中 ln 为自然对数。用 C(k,s) 表示二项式系数，令 S(k) 为 s 从 0 到 k 的各项 min{C(k,s),2·3^s} 之和。证明每个整数 k≥64 都满足 S(k)≤20·2^(βk)·k^(−γ)。",
+      "en": "[Difficulty: medium] For any real 3/5<α<5/8 with −α ln α−(1−α)ln(1−α)=α ln 3, set β=α ln 3/ln 2 and γ=ln 3/[2(ln 3−ln(1−α)+ln α)] using natural logarithms. Let S(k) sum min{C(k,s),2·3^s} for s=0,…,k, with C the binomial coefficient. Prove S(k)≤20·2^(βk)·k^(−γ) for every integer k≥64."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-peak-length": {
+    "module": "Conjectures.Collatz.PeakLength",
+    "theorem": "Conjectures.Collatz.PeakLength",
+    "sha256": "2e6246f2313c9ac7ac0c4043e188726e3b7fc398c4109ad06907379034bfc11b",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/PeakLength.lean#L3",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/PeakLength.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let O : ℕ → ℕ → Finset ℕ := fun t x => (Finset.range t).filter (fun i => Tn i x % 2 = 1); let W : ℕ → ℕ → ℕ := fun t x => (O t x).card; ∀ x A : ℕ, x ≥ 1 → A > 0 → Tn A x = x → A ≤ 2 * W A x)",
+    "statement_sha256": "0d93402fdc95485fb9ec2c3c1bed0f08f69305d095577080bc613ac83f09c7a3",
+    "route_id": "collatz-peak",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：简单】在正整数上，快捷映射 T 把偶数 y 送到 y/2，把奇数 y 送到 (3y+1)/2。从任意正整数 x 出发，写 xᵢ=Tⁱ(x)，其中 x₀=x。假设某个正整数 A 满足 x_A=x。令 K 为 0≤i<A 中使 xᵢ 为奇数的下标数，每次出现都计入，返回终点不另计。证明 A≤2K。这里不要求 A 是最小返回时间，同一圈可以走多次。",
+      "en": "[Difficulty: simple] On positive integers let T(y)=y/2 for even y and (3y+1)/2 for odd y. Write xᵢ=Tⁱ(x) from any x≥1, with x₀=x. Suppose x_A=x for an integer A>0. Let K count the indices 0≤i<A with xᵢ odd. Count every occurrence and omit the final endpoint. Prove A≤2K, allowing any number of traversals of the same cycle."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-peak-arc": {
+    "module": "Conjectures.Collatz.PeakArc",
+    "theorem": "Conjectures.Collatz.PeakArc",
+    "sha256": "a77385169f5aa061968843546e192892b9b3ab12105d265e3a88388a386937fe",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/PeakArc.lean#L75",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/PeakArc.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let O : ℕ → ℕ → Finset ℕ := fun t x => (Finset.range t).filter (fun i => Tn i x % 2 = 1); let W : ℕ → ℕ → ℕ := fun t x => (O t x).card; ∀ x t : ℕ, x ≥ 1 → 2 ^ t * Tn t x ≤ 3 ^ (W t x) * (x + 2 ^ t - 1) ∧ (0 < W t x → 3 ^ (W t x) * x < 2 ^ t * Tn t x))",
+    "statement_sha256": "d397b25dd2c65abb1430647e6284199b11251f4554a1c1f51f60290c656748e5",
+    "route_id": "collatz-peak",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：中等】给定正整数 x 和任意非负整数 t，令 x₀=x。每步把偶数 y 变为 y/2，把奇数 y 变为 (3y+1)/2，依次得到 x₁ 到 xₜ。记 w 为下标 0≤i<t 中使 xᵢ 为奇数的个数。证明 2ᵗxₜ≤3ʷ(x+2ᵗ−1)，并在 w>0 时证明 3ʷx<2ᵗxₜ。两项都针对同一段轨道，无需返回或各状态互异。t=0 时只要求上界。",
+      "en": "[Difficulty: medium] For any integer x≥1 and integer t≥0 set x₀=x. Take t steps sending even y to y/2 and odd y to (3y+1)/2. Let w count indices 0≤i<t with xᵢ odd. Prove 2ᵗxₜ≤3ʷ(x+2ᵗ−1) and, when w>0, also 3ʷx<2ᵗxₜ for this same segment. No return or distinctness is assumed. At t=0 only the upper bound is required."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-peak-extrema": {
+    "module": "Conjectures.Collatz.PeakExtrema",
+    "theorem": "Conjectures.Collatz.PeakExtrema",
+    "sha256": "645491cc2def6efe89e99b483eb37e794f3f13dd27a153cb2a77045afa121555",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/PeakExtrema.lean#L16",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/PeakExtrema.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let O : ℕ → ℕ → Finset ℕ := fun t x => (Finset.range t).filter (fun i => Tn i x % 2 = 1); let W : ℕ → ℕ → ℕ := fun t x => (O t x).card; let C : ℕ → ℕ → Prop := fun x A => x ≥ 1 ∧ A > 0 ∧ Tn A x = x ∧ (∀ j : ℕ, 0 < j → j < A → Tn j x ≠ x); let M : ℕ → ℕ → ℕ := fun A x => (Finset.range A).sup (fun i => Tn i x); ∀ x A : ℕ, C x A → (∀ i < A, x ≤ Tn i x) → x % 2 = 1 ∧ 2 * M A x = 3 * ((O A x).sup (fun i => Tn i x)) + 1)",
+    "statement_sha256": "c3951d4bc20ff780c37b3963d1f2965a1b906da43cadffc3c6fc61f1e3e6d2b5",
+    "route_id": "collatz-peak",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：简单】正整数快捷映射把偶数 y 变为 y/2，把奇数 y 变为 (3y+1)/2。设从 x₀=x≥1 出发的轨道最小正返回时间为 A，即 x_A=x 且在 0<i<A 时 xᵢ≠x。假设 0≤i<A 时均有 x≤xᵢ。令 M 为这 A 个状态中的最大值，Mₒ 为其中奇数的最大值，若没有奇数则取 0。证明 x 为奇数，且 2M=3Mₒ+1。",
+      "en": "[Difficulty: simple] Iterate y↦y/2 for even y and y↦(3y+1)/2 for odd y from x₀=x≥1. Let A>0 be the least return time, so x_A=x and xᵢ≠x for 0<i<A. Assume x≤xᵢ for 0≤i<A. Over those indices let M be the maximum of all states and Mₒ the maximum of the odd states, taken as zero if none exist. Prove x is odd and 2M=3Mₒ+1."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-peak-injective": {
+    "module": "Conjectures.Collatz.PeakInjective",
+    "theorem": "Conjectures.Collatz.PeakInjective",
+    "sha256": "02caf0038da608df6c36bd8209aafc0e4c5d28d207f8781bf326e15d6e237cf2",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/PeakInjective.lean#L17",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/PeakInjective.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let per : ℕ → Prop := fun x => ∃ k : ℕ, k > 0 ∧ Tn k x = x; ∀ t x y : ℕ, per x → per y → Tn t x = Tn t y → x = y)",
+    "statement_sha256": "5044bbb52c137aac602584d4551457ccbf072961a69c91367521571232e3744c",
+    "route_id": "collatz-peak",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：简单】在包含 0 的自然数上定义 T。若 y 为偶数，取 T(y)=y/2，若 y 为奇数，取 T(y)=(3y+1)/2。记 Tᵗ 为连续作用 t 次，T⁰ 是恒等映射。称 z 为周期点，若存在正整数 k 使 Tᵏ(z)=z。对每个非负整数 t 和任意两个周期点 x、y，证明 Tᵗ(x)=Tᵗ(y) 蕴涵 x=y。两点各自的返回时间可以不同，无须事先知道它们是否在同一圈。",
+      "en": "[Difficulty: simple] On the nonnegative integers let T(y)=y/2 for even y and (3y+1)/2 for odd y. Write Tᵗ for t iterations and T⁰ for the identity. A point z is periodic if Tᵏ(z)=z for some integer k>0. For every t≥0 and any periodic x,y prove Tᵗ(x)=Tᵗ(y) implies x=y. Their return times may differ and no common cycle is assumed."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-peak-weight": {
+    "module": "Conjectures.Collatz.PeakWeight",
+    "theorem": "Conjectures.Collatz.PeakWeight",
+    "sha256": "2141ac9c22d6a4997f22437e6296267812e2a63513547b42237b84f3accb8f69",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/PeakWeight.lean#L128",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/PeakWeight.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let O : ℕ → ℕ → Finset ℕ := fun t x => (Finset.range t).filter (fun i => Tn i x % 2 = 1); let W : ℕ → ℕ → ℕ := fun t x => (O t x).card; ∀ t : ℕ, (∑ x ∈ Finset.Icc (1 : ℕ) (2 ^ t), (12 / 7 : ℝ) ^ (W t x)) = (19 / 7 : ℝ) ^ t)",
+    "statement_sha256": "7a58d4c137462099d76e363d32e13e2baa5600e9c492d0f321f65e347fa4a534",
+    "route_id": "collatz-peak",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：中等】在正整数上迭代快捷映射 T，偶输入 y 变为 y/2，奇输入 y 变为 (3y+1)/2。固定任意非负整数 t，对每个满足 1≤x≤2ᵗ 的整数 x，令 wₜ(x) 为下标 0≤i<t 中使 Tⁱ(x) 为奇数的个数，T⁰(x)=x。赋给 x 实数权 (12/7) 的 wₜ(x) 次幂。证明这些权在整个闭区间上的和恰为 (19/7)ᵗ。这里不对起点施加周期性条件。",
+      "en": "[Difficulty: medium] On positive integers let T(y)=y/2 for even y and (3y+1)/2 for odd y. For every integer t≥0 and integer 1≤x≤2ᵗ let wₜ(x) count indices 0≤i<t with Tⁱ(x) odd, where T⁰(x)=x. Give x the real weight (12/7) raised to wₜ(x). Prove the sum over this entire closed interval equals (19/7)ᵗ. No periodicity is imposed."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-peak-log": {
+    "module": "Conjectures.Collatz.PeakLog",
+    "theorem": "Conjectures.Collatz.PeakLog",
+    "sha256": "adfac33acb6040013076cf295367107d5238381890d27662f9a05e99abdaee18",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/PeakLog.lean#L80",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/PeakLog.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let O : ℕ → ℕ → Finset ℕ := fun t x => (Finset.range t).filter (fun i => Tn i x % 2 = 1); let W : ℕ → ℕ → ℕ := fun t x => (O t x).card; let a : ℝ := Real.log 3 / Real.log 2; let D : ℕ → ℕ → ℝ := fun t x => (t : ℝ) - a * (W t x : ℝ); ∀ x t : ℕ, x ≥ 1 → Real.log (Nat.cast (Tn t x) : ℝ) - Real.log (x : ℝ) + D t x * Real.log 2 = ∑ i ∈ O t x, Real.log (1 + 1 / (3 * (Nat.cast (Tn i x) : ℝ))))",
+    "statement_sha256": "c5ade1aad16bed77bddf77f29d22324d93cdc95faf4f08497255b1fe896343e5",
+    "route_id": "collatz-peak",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：中等】任取正整数 x 和非负整数 t，置 x₀=x，每步令偶数 y 变为 y/2，奇数 y 变为 (3y+1)/2。设 O 为 0≤i<t 中 xᵢ 为奇数的下标集合，w=|O|。证明 ln xₜ−ln x+(t−w log₂3) ln 2 等于各项 ln(1+1/(3xᵢ)) 在 i∈O 上的和。这里 ln 是自然对数，log₂ 是以 2 为底的对数。轨道无须闭合，t=0 时取空和。",
+      "en": "[Difficulty: medium] Given an integer x≥1 and integer t≥0, put x₀=x and map even y to y/2 and odd y to (3y+1)/2. Let O be the set of indices 0≤i<t with xᵢ odd and let w=|O|. Prove that ln xₜ−ln x+(t−w log₂3) ln 2 equals the sum of ln(1+1/(3xᵢ)) over i in O. Here ln is natural and log₂ is base two. No return is required and t=0 gives an empty sum."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-peak-suffix": {
+    "module": "Conjectures.Collatz.PeakSuffix",
+    "theorem": "Conjectures.Collatz.PeakSuffix",
+    "sha256": "2b0a98e820dc16ed1ed7169ccedb1d3f7a7b29c33b0931f5774beb369bae31b2",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/PeakSuffix.lean#L64",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/PeakSuffix.lean",
+    "statement": "by\n  classical\n  exact (∀ n : ℕ, ∀ f : ℕ → ℝ, ∀ b : ℝ, 0 ≤ b → (∀ i < n, f (i + 1) - f i ≤ b) → let s := (Finset.range n).filter (fun i => ∀ j ∈ Finset.Icc i n, f i ≤ f j); f n - f 0 ≤ b * (s.card : ℝ))",
+    "statement_sha256": "85a525f4e7e766da07c662b634ac103d1ef21cc63167d6ddfb41a3e981250f6a",
+    "route_id": "collatz-peak",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：中等】任取非负整数 n、定义在非负整数上的实数列 f 和实数 b≥0。假设对每个 0≤i<n 都有 f(i+1)−f(i)≤b，允许下降。取下标集 S，由所有满足 0≤i<n 且对每个 i≤j≤n 均有 f(i)≤f(j) 的 i 组成。证明 f(n)−f(0)≤b|S|。若最小值多次出现，所有符合条件的下标都计入。终点 n 参与比较，但不属于 S。",
+      "en": "[Difficulty: medium] Given any integer n≥0, real sequence f on the nonnegative integers and real b≥0, assume f(i+1)−f(i)≤b whenever 0≤i<n. Drops are allowed. Let S contain exactly those i with 0≤i<n and f(i)≤f(j) for all i≤j≤n. Prove f(n)−f(0)≤b|S|. Count all ties satisfying the condition. Use n in the comparisons but exclude it from S."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-peak-bounded-k": {
+    "module": "Conjectures.Collatz.PeakBoundedK",
+    "theorem": "Conjectures.Collatz.PeakBoundedK",
+    "sha256": "3a7a4910548d789dc33d271696f08e8dae8c85889492c5ddd308d562c2897099",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/PeakBoundedK.lean#L109",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/PeakBoundedK.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let O : ℕ → ℕ → Finset ℕ := fun t x => (Finset.range t).filter (fun i => Tn i x % 2 = 1); let W : ℕ → ℕ → ℕ := fun t x => (O t x).card; ∀ x A : ℕ, x ≥ 1 → A > 0 → Tn A x = x → x ≤ 12 ^ (W A x))",
+    "statement_sha256": "9e89a9e59d31c81bb73af75a1c52ad0a0441dcf97b49b0d215e618e87cef3768",
+    "route_id": "collatz-peak",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：中等】令 x 为任意正整数，x₀=x。每步按输入 y 的奇偶取 y/2 或 (3y+1)/2，前者用于偶数，后者用于奇数。设 A 是任意满足 A>0 且 x_A=x 的整数。把 0≤i<A 中奇输入 xᵢ 的出现次数记为 K，包括多次绕圈时的重复出现。证明 x≤12ᴷ。这里 x 是给定的返回起点，可以是偶数，也无须在整圈中取到最小值或最大值。",
+      "en": "[Difficulty: medium] From any positive integer x set x₀=x and iterate y↦y/2 for even y and y↦(3y+1)/2 for odd y. Let A be any integer with A>0 and x_A=x. Count the odd inputs at indices 0≤i<A, including repetitions, to obtain K. Prove x≤12ᴷ. The starting value may be even and need not be an extremum of its cycle."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-peak-tail": {
+    "module": "Conjectures.Collatz.PeakTail",
+    "theorem": "Conjectures.Collatz.PeakTail",
+    "sha256": "15bdbb2b2c9c2011399d70e0fbbf749e54ae57da4604959a72fee85d80656094",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/PeakTail.lean#L88",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/PeakTail.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let O : ℕ → ℕ → Finset ℕ := fun t x => (Finset.range t).filter (fun i => Tn i x % 2 = 1); let W : ℕ → ℕ → ℕ := fun t x => (O t x).card; ∃ r : ℝ, 1 < r ∧ r ^ 20 < 2 ^ 19 ∧ ∀ t : ℕ, (((Finset.Icc (1 : ℕ) (2 ^ t)).filter (fun x : ℕ => (2 : ℕ) ^ t < 4 * 3 ^ (W t x))).card : ℝ) ≤ 4 * r ^ t)",
+    "statement_sha256": "3199bea5d9d1603c47234c54296ecd21a2a1ad7eb7e6d2670bbbc7cb88d821d5",
+    "route_id": "collatz-peak",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：困难】快捷映射在正整数上把偶数 y 送到 y/2，把奇数 y 送到 (3y+1)/2。对非负整数 t 和正整数 x，令 w 为从 x 出发前 t 步中奇输入的次数，只计下标 0≤i<t 的输入。证明存在一个实数 r，满足 r>1 且 r²⁰<2¹⁹，使对所有 t，在闭区间 [1,2ᵗ] 内满足 2ᵗ<4·3ʷ 的整数起点总数至多为 4rᵗ。r 必须与 t 无关。",
+      "en": "[Difficulty: hard] Send even y to y/2 and odd y to (3y+1)/2 on positive integers. Let w count odd inputs in the first t steps from x, at indices 0≤i<t. Prove there is one real r>1 with r²⁰<2¹⁹ such that for every integer t≥0 at most 4rᵗ integers x in [1,2ᵗ] have 2ᵗ<4·3ʷ. The same r must work at every scale."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-peak-points": {
+    "module": "Conjectures.Collatz.PeakPoints",
+    "theorem": "Conjectures.Collatz.PeakPoints",
+    "sha256": "b560b7b7421caf3243db3b72491c7056f3b5d9781944092083d1796baee46511",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/PeakPoints.lean#L149",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/PeakPoints.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let per : ℕ → Prop := fun x => ∃ k : ℕ, k > 0 ∧ Tn k x = x; ∃ r c : ℝ, 1 < r ∧ r ^ 20 < 2 ^ 19 ∧ 0 < c ∧ ∀ t : ℕ, ∀ s : Finset ℕ, (∀ x ∈ s, 1 ≤ x ∧ x ≤ 2 ^ t ∧ per x) → (s.card : ℝ) ≤ c * r ^ t)",
+    "statement_sha256": "0c7b30753e83371a0e2cea6b8d90bf2dc8a1c983e26957d9e7e4a91be4e1a49e",
+    "route_id": "collatz-peak",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：困难】正整数快捷映射 T 把偶数 y 送到 y/2，把奇数 y 送到 (3y+1)/2。称 x 为周期点，若存在正整数 k 满足 Tᵏ(x)=x。证明存在实数 r、c，满足 1<r、r²⁰<2¹⁹ 且 c>0，使对每个非负整数 t 和每个有限集 S，只要 S 中每个元素都是闭区间 [1,2ᵗ] 内的正整数周期点，就有 |S|≤crᵗ。各点可以来自不同的圈，含偶数点，常数不依赖 S 或 t。",
+      "en": "[Difficulty: hard] Let T(y)=y/2 for even y and (3y+1)/2 for odd y on positive integers. Call x periodic if Tᵏ(x)=x for some integer k>0. Prove there exist real r>1 and c>0 with r²⁰<2¹⁹ such that for every integer t≥0 and every finite set S of periodic points in [1,2ᵗ], its size is at most crᵗ. Even points and different cycles are allowed. The constants are uniform in S and t."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-return-first-test": {
+    "module": "Conjectures.Collatz.ReturnFirstTest",
+    "theorem": "Conjectures.Collatz.ReturnFirstTest",
+    "sha256": "ada40b4616fde8a918820166d33aff7ce2aca54bfc450f462f4b6764f046493c",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ReturnFirstTest.lean#L5",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ReturnFirstTest.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let P : ℕ → ℕ → Bool := fun r y : ℕ => decide (0 < y ∧ 0 < ((Finset.Icc 1 r).filter (fun a : ℕ => (Tn a y : ℕ) = y)).card); let Y : ℕ → ℕ → Bool := fun r y : ℕ => P r (Tn 2 y) && !(P r (T y)); (∀ n r x : ℕ, Y r (Tn n x) = true ↔ P r (Tn (n + 2) x) = true ∧ (∀ i : ℕ, i < n + 2 → P r (Tn i x) = false)))",
+    "statement_sha256": "1acd82730112d82ca879d225a778e4f0557ea3ccdffc8d4b8d3e0ccc6e0b025a",
+    "route_id": "collatz-return",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：简单】在非负整数上定义快捷映射 T(2u)=u，T(2u+1)=3u+2。Pᵣ 由所有能在 1 至 r 步内回到自身的正整数构成。从任意非负整数 x 出发，把起点记为第 0 步。证明对任意非负整数 n,r，第 n+2 步的状态属于 Pᵣ 且第 n+1 步的状态不属于 Pᵣ，当且仅当第 n+2 步首次进入 Pᵣ，即第 n+2 步的状态属于 Pᵣ 且每个 0≤i<n+2 的状态都不属于 Pᵣ。这里不限制 x 的位数。",
+      "en": "[Difficulty: simple] On nonnegative integers let T(2u)=u and T(2u+1)=3u+2. Let Pᵣ consist of positive y with Tᵃy=y for some integer 1≤a≤r. Start from any nonnegative integer x at time 0. Show for all nonnegative integers n,r that membership in Pᵣ at time n+2 and failure at n+1 are equivalent to first entry at n+2, meaning membership then and failure at every time 0≤i<n+2. There is no size restriction on x."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-return-shift": {
+    "module": "Conjectures.Collatz.ReturnShift",
+    "theorem": "Conjectures.Collatz.ReturnShift",
+    "sha256": "1dfa9a1013ca95ad91770db1c061884edad4a79609e3d283a495a5cecb58c798",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ReturnShift.lean#L63",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ReturnShift.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let W : ℕ → ℕ → Finset ℕ := fun n x => (Finset.range n).filter (fun i => Tn i x % 2 = 1); let K : ℕ → ℕ → ℕ := fun n x => (W n x).card; ∀ n x a : ℕ, W n (x + 2 ^ n * a) = W n x ∧ Tn n (x + 2 ^ n * a) = Tn n x + 3 ^ (K n x) * a)",
+    "statement_sha256": "f8404457de053eab9f9ed08690e5d9066b8ae7f97dad1e957aa7c991267ec98a",
+    "route_id": "collatz-return",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：中等】在非负整数上定义快捷映射 T(2u)=u，T(2u+1)=3u+2。从非负整数 x 出发，第 0 步状态是 x。用 Wₙ(x) 表示所有使 Tⁱx 为奇数的位置 0≤i<n，记 k 为这一集合的元素个数。证明对任意非负整数 n,x,a，起点换为 x+2ⁿa 后，前 n 步的奇输入位置集合仍恰为 Wₙ(x)，第 n 步状态恰为 Tⁿx+3ᵏa。两个结论须同时成立，平移量 a 不受上界限制。",
+      "en": "[Difficulty: medium] On nonnegative integers let T(2u)=u and T(2u+1)=3u+2. Starting at x at time 0, write Wₙ(x) for the positions 0≤i<n with Tⁱx odd and k for their number. Prove for all nonnegative integers n,x,a that replacing x by x+2ⁿa preserves the entire set Wₙ(x) and gives the endpoint Tⁿx+3ᵏa at time n. Both claims are required for every a without an upper bound."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-return-units": {
+    "module": "Conjectures.Collatz.ReturnUnits",
+    "theorem": "Conjectures.Collatz.ReturnUnits",
+    "sha256": "49ee09bb4164fa4a78ba3d8c96505df15ddd4bfa46aa93333f86ab05fa0a049f",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ReturnUnits.lean#L255",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ReturnUnits.lean",
+    "statement": "by\n  classical\n  exact (let q : ℕ → ℕ := fun k => 2 * 3 ^ (k - 1); ∀ k u : ℕ, 0 < k → u % 3 ≠ 0 → ∃ a : ℕ, a < q k ∧ ∀ t : ℕ, (Nat.ModEq (3 ^ k) (2 ^ t) u ↔ t % (q k) = a))",
+    "statement_sha256": "e9212251bf9af9d9a090e5316b848a9f5f756c2f9906ca8e479ac63fd8d3d4d1",
+    "route_id": "collatz-return",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：中等】任给整数 k≥1 和不被 3 整除的非负整数 u，记 qₖ=2·3^(k−1)。证明存在非负整数 a<qₖ，使得对每个非负整数 t，2ᵗ 与 u 模 3ᵏ 同余当且仅当 t 除以 qₖ 的余数等于 a。这里 a 可以随 k 和 u 改变，同一对 k,u 须用同一个 a 刻画所有满足同余的指数，包括可能的指数 0。u 不要求小于模数 3ᵏ。",
+      "en": "[Difficulty: medium] For every integer k≥1 and nonnegative integer u not divisible by 3, put qₖ=2·3^(k−1). Prove that some integer 0≤a<qₖ satisfies, for every nonnegative integer t, the equivalence 2ᵗ ≡ u (mod 3ᵏ) iff the remainder of t modulo qₖ is a. The same a works for every t including 0 for this pair k,u. There is no size bound on u."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-return-peak": {
+    "module": "Conjectures.Collatz.ReturnPeak",
+    "theorem": "Conjectures.Collatz.ReturnPeak",
+    "sha256": "cd379a9cc6599e7cf248317a09d23a5ecdd187b16b7e6660c3d575aefd8062fd",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ReturnPeak.lean#L5",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ReturnPeak.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let P : ℕ → ℕ → Bool := fun r y : ℕ => decide (0 < y ∧ 0 < ((Finset.Icc 1 r).filter (fun a : ℕ => (Tn a y : ℕ) = y)).card); let Y : ℕ → ℕ → Bool := fun r y : ℕ => P r (Tn 2 y) && !(P r (T y)); ∀ M p : ℕ, 2 < M → 0 < p → Tn p M = M → (∀ i : ℕ, i < p → Tn i M ≤ M) → let d := Nat.log 3 (4 * M); ∃ y : ℕ, 3 ^ d < y ∧ y < 2 * 3 ^ d ∧ y % 3 ≠ 0 ∧ ∀ r : ℕ, p ≤ r → Y r y = true)",
+    "statement_sha256": "618b7bea19f2f62b8c4c1fe02288b194db2c4c358daa2376e6e6fca9979a3ff7",
+    "route_id": "collatz-return",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：中等】在非负整数上定义快捷映射 T(2u)=u，T(2u+1)=3u+2。Pᵣ 由所有能在 1 至 r 步内回到自身的正整数构成。设整数 M>2 在正整数 p 步后回到自身，且对每个 0≤i<p 都有 TⁱM≤M。这里 p 可以不是最小周期。令 d=⌊log₃(4M)⌋。证明存在同一个整数 y，满足 3ᵈ<y<2·3ᵈ 且 3 不整除 y，并且对每个整数 r≥p，Ty 不属于 Pᵣ 而 T²y 属于 Pᵣ。不要求 M 是其他周期点的上界。",
+      "en": "[Difficulty: medium] On nonnegative integers let T(2u)=u and T(2u+1)=3u+2. Let Pᵣ consist of positive y with Tᵃy=y for some integer 1≤a≤r. Let integers M>2,p>0 satisfy TᵖM=M and TⁱM≤M for 0≤i<p. The return time p need not be minimal and M need not bound other cycles. For d=⌊log₃(4M)⌋ prove that some integer y with 3ᵈ<y<2·3ᵈ and 3 not dividing y has Ty outside Pᵣ and T²y in Pᵣ for every integer r≥p."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-return-box": {
+    "module": "Conjectures.Collatz.ReturnBox",
+    "theorem": "Conjectures.Collatz.ReturnBox",
+    "sha256": "f43230dd62d38b0177af995a9e26ecf56c15415e15608951d73e4c71c74eb310",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ReturnBox.lean#L5",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ReturnBox.lean",
+    "statement": "by\n  classical\n  exact (∀ b m D : ℕ, b ≤ m → (2 * m + D) ^ D * Nat.choose (b + D) D ≤ (m + D) ^ D * Nat.choose (b + m + D) D)",
+    "statement_sha256": "568431d2dd6f929bb5b38bd46c2a668e0cf299b3e01c06358cdd6f23b08abef4",
+    "route_id": "collatz-return",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：中等】设 b,m,D 是非负整数，且 b≤m。用 C(n,k) 表示从 n 个不同元素中选取 k 个元素组成子集的方式数。证明二项式系数的加权比较式 (2m+D)ᴰ·C(b+D,D) ≤ (m+D)ᴰ·C(b+m+D,D)。其中两侧选取的元素个数同为 D，右侧的集合大小多出 m。允许 D=0 或 m=0，整数幂按 0⁰=1 约定。",
+      "en": "[Difficulty: medium] Let b,m,D be nonnegative integers with b≤m. Write C(n,k) for the number of k-element subsets of a set of size n. Prove (2m+D)ᴰ·C(b+D,D) ≤ (m+D)ᴰ·C(b+m+D,D). Both sides choose D elements, with m extra available on the right. Include D=0 and m=0 using 0⁰=1."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-return-quotient": {
+    "module": "Conjectures.Collatz.ReturnQuotient",
+    "theorem": "Conjectures.Collatz.ReturnQuotient",
+    "sha256": "a7ebfddf382d25035643298c698f3b936a2799c33ac6a3dcd0ca03f8deaf2777",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ReturnQuotient.lean#L99",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ReturnQuotient.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let W : ℕ → ℕ → Finset ℕ := fun n x => (Finset.range n).filter (fun i => Tn i x % 2 = 1); let K : ℕ → ℕ → ℕ := fun n x => (W n x).card; ∀ n x : ℕ, Tn n x / 3 ^ (K n x) = x / 2 ^ n)",
+    "statement_sha256": "d05817b1588b03148395f02d0a54c318cd9478ecf9b72e7353e3df63fa8db373",
+    "route_id": "collatz-return",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：中等】在非负整数上定义快捷映射 T(2u)=u，T(2u+1)=3u+2。对任意非负整数 n,x，从第 0 步的 x 开始，记 k 为所有满足 0≤i<n 且 Tⁱx 为奇数的整数位置 i 的个数。证明第 n 步的状态 Tⁿx 除以 3ᵏ 所得的整数商，恰好等于原起点 x 除以 2ⁿ 所得的整数商，即 ⌊Tⁿx/3ᵏ⌋=⌊x/2ⁿ⌋。两个商均向下取整，n=0 或 x=0 也包括在内。",
+      "en": "[Difficulty: medium] On nonnegative integers let T(2u)=u and T(2u+1)=3u+2. For all nonnegative integers n,x, let k count the positions 0≤i<n where Tⁱx is odd, starting at x at time 0. Prove that the integer quotient of Tⁿx by 3ᵏ equals the integer quotient of x by 2ⁿ, so ⌊Tⁿx/3ᵏ⌋=⌊x/2ⁿ⌋. Both quotients round down. This includes n=0 and x=0."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-return-band": {
+    "module": "Conjectures.Collatz.ReturnBand",
+    "theorem": "Conjectures.Collatz.ReturnBand",
+    "sha256": "6b95961364509aa6432ff8ef6a4d1e3788cc915989a8a062071e0e128f1b6d0b",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ReturnBand.lean#L118",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ReturnBand.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let I : ℕ → Finset ℕ := fun n => Finset.Ico (2 ^ n) (2 ^ (n + 1)); let W : ℕ → ℕ → Finset ℕ := fun n x => (Finset.range n).filter (fun i => Tn i x % 2 = 1); let K : ℕ → ℕ → ℕ := fun n x => (W n x).card; ∀ n x : ℕ, x ∈ I n → (K n x = 0 ∧ Tn n x = 1) ∨ (0 < K n x ∧ 3 ^ (K n x) < Tn n x ∧ Tn n x < 2 * 3 ^ (K n x) ∧ Tn n x % 3 ≠ 0))",
+    "statement_sha256": "05961ea05d76045640f7eaa063abd99e94f579054296fc91ad2ad48870cb3414",
+    "route_id": "collatz-return",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：简单】在非负整数上定义快捷映射 T(2u)=u，T(2u+1)=3u+2。令 Iₙ 为半开区间 [2ⁿ,2^(n+1)) 中的整数集。任取非负整数 n 和 Iₙ 中的 x。以 x 为第 0 步状态，把前 n 步中满足 Tⁱx 为奇数的整数位置 0≤i<n 的总数记为 k，把第 n 步状态记为 y=Tⁿx。证明只有两种情形，即 k=0 且 y=1，或者 k>0 且 3ᵏ<y<2·3ᵏ 并且 3 不整除 y。两个区间端点都不计入后一种情形。",
+      "en": "[Difficulty: simple] On nonnegative integers let T(2u)=u and T(2u+1)=3u+2. Let Iₙ be the integers in [2ⁿ,2^(n+1)). For every nonnegative integer n and x in Iₙ, let k count the positions 0≤i<n with Tⁱx odd, starting at time 0. Put y=Tⁿx. Prove that either k=0 and y=1, or k>0, 3ᵏ<y<2·3ᵏ and y is not divisible by 3. Both endpoints are excluded in the second case."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-return-trivial": {
+    "module": "Conjectures.Collatz.ReturnTrivial",
+    "theorem": "Conjectures.Collatz.ReturnTrivial",
+    "sha256": "57caaa6dd0a86c8d3ee1a3800d92c05d12ad0c2dfe9b762ac858e986dbebc5a4",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ReturnTrivial.lean#L338",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ReturnTrivial.lean",
+    "statement": "by\n  classical\n  exact ((let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; ¬ ∃ x k : ℕ, x > 2 ∧ k > 0 ∧ Tn k x = x) → (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let P : ℕ → ℕ → Bool := fun r y : ℕ => decide (0 < y ∧ 0 < ((Finset.Icc 1 r).filter (fun a : ℕ => (Tn a y : ℕ) = y)).card); let Y : ℕ → ℕ → Bool := fun r y : ℕ => P r (Tn 2 y) && !(P r (T y)); let I : ℕ → Finset ℕ := fun n => Finset.Ico (2 ^ n) (2 ^ (n + 1)); let A : ℕ → ℕ → ℕ := fun n r : ℕ => ((I n).filter (fun x => Y r (Tn n x) = true)).card; ∀ n r : ℕ, A n r = 0))",
+    "statement_sha256": "26c4b1633778073c76fd8d3c2be28fcf737ca4015cb59f0cd2e35940ee9f48aa",
+    "route_id": "collatz-return",
+    "role": "conditional",
+    "plain_statement": {
+      "zh": "【难度：中等】在非负整数上定义快捷映射 T(2u)=u，T(2u+1)=3u+2。对非负整数 n,r，令 Pᵣ 为能在 1 至 r 步内回到自身的正整数集合。A(n,r) 计数区间 [2ⁿ,2^(n+1)) 内使 T^(n+2)x 属于 Pᵣ 而 T^(n+1)x 不属于 Pᵣ 的整数 x。设没有大于 2 的整数能经过正步数回到自身。在这个假设下，证明对一切 n,r 都有 A(n,r)=0。两个时刻使用同一回返上限 r。",
+      "en": "[Difficulty: medium] On nonnegative integers let T(2u)=u and T(2u+1)=3u+2. For integers n,r≥0, Pᵣ consists of y>0 returning in 1 to r steps. A(n,r) counts integers x in [2ⁿ,2^(n+1)) with T^(n+2)x in Pᵣ and T^(n+1)x outside Pᵣ. Assume no integer greater than 2 returns to itself after a positive number of steps. Under this hypothesis prove A(n,r)=0 for all n,r. The cap r is common to both times."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-return-limited": {
+    "module": "Conjectures.Collatz.ReturnLimited",
+    "theorem": "Conjectures.Collatz.ReturnLimited",
+    "sha256": "ad54a5c7c29ce0d10d86fcc7d2b10ef664f71db793b79b035376d9a98f057bc6",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ReturnLimited.lean#L246",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ReturnLimited.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let P : ℕ → ℕ → Bool := fun r y : ℕ => decide (0 < y ∧ 0 < ((Finset.Icc 1 r).filter (fun a : ℕ => (Tn a y : ℕ) = y)).card); let Y : ℕ → ℕ → Bool := fun r y : ℕ => P r (Tn 2 y) && !(P r (T y)); let I : ℕ → Finset ℕ := fun n => Finset.Ico (2 ^ n) (2 ^ (n + 1)); let W : ℕ → ℕ → Finset ℕ := fun n x => (Finset.range n).filter (fun i => Tn i x % 2 = 1); let K : ℕ → ℕ → ℕ := fun n x => (W n x).card; ∀ M : ℕ, (∀ x k : ℕ, x ≥ 1 → k > 0 → Tn k x = x → x ≤ M) → ∀ n r x : ℕ, x ∈ I n → Y r (Tn n x) = true → Tn n x ≤ 4 * M ∧ K n x ≤ Nat.log 3 (4 * M))",
+    "statement_sha256": "dec4d6a490c2d67db952873f16a9edacec4bf4cf9adf15151361bb437f3988f2",
+    "route_id": "collatz-return",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：简单】在非负整数上定义快捷映射 T(2u)=u，T(2u+1)=3u+2。Pᵣ 由所有能在 1 至 r 步内回到自身的正整数构成。设非负整数 M 界住全部正周期点，即每个正整数 x 只要经过某个正步数回到自身就有 x≤M。任取非负整数 n,r 以及 [2ⁿ,2^(n+1)) 中的整数 x，满足 T^(n+2)x 属于 Pᵣ 且 T^(n+1)x 不属于 Pᵣ。证明 Tⁿx≤4M，并且使 Tⁱx 为奇数的整数位置 0≤i<n 的个数至多为 ⌊log₃(4M)⌋。",
+      "en": "[Difficulty: simple] On nonnegative integers let T(2u)=u and T(2u+1)=3u+2. Let Pᵣ consist of positive y with Tᵃy=y for some integer 1≤a≤r. Let a nonnegative integer M bound every positive integer returning after some positive number of steps. For integers n,r≥0 and integer x in [2ⁿ,2^(n+1)) with T^(n+2)x in Pᵣ and T^(n+1)x outside Pᵣ, prove Tⁿx≤4M and at most ⌊log₃(4M)⌋ positions 0≤i<n have Tⁱx odd."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-arc-mod-eight": {
+    "module": "Conjectures.Collatz.ArcModEight",
+    "theorem": "Conjectures.Collatz.ArcModEight",
+    "sha256": "84d43e61b2b663b48b7fce461f722fda617e191b5d1a48eb8b747b9a8ff6eae7",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ArcModEight.lean#L3",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ArcModEight.lean",
+    "statement": "by\n  classical\n  exact (∀ x y a : ℕ, x % 2 = 1 → y % 2 = 1 → 0 < a →\n      2 ^ a * y = 3 * x + 1 → (a ≤ 2 ↔ x % 8 ≠ 5))",
+    "statement_sha256": "edc2edfc357bfd5db34f8b7e69bf849418af7ca29537f4073c45461e37998364",
+    "route_id": "collatz-arc",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：简单】给定任意两个正奇数 x、y 和任意正整数 a，假定它们满足一步关系 2^a·y=3x+1。把 x 看作奇数路径的出发点，y 是下一奇点，a 记录从 3x+1 到 y 所需的除二次数。证明下列两个条件等价。其一是 a≤2，即 a 只能取 1 或 2。其二是 x 除以 8 的余数不等于 5。这里只约束这一步，无须两点互异，也不要求路径能继续或闭合。",
+      "en": "[Difficulty: simple] Let x,y be any positive odd integers and a any positive integer with 2^a·y=3x+1. Starting from x, divide 3x+1 by 2 exactly a times to get the next odd site y. Prove that a≤2, equivalently a is 1 or 2, if and only if the remainder of x modulo 8 differs from 5. This is a single step. Distinct sites, continuation and closure are not required."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-arc-endpoint": {
+    "module": "Conjectures.Collatz.ArcEndpoint",
+    "theorem": "Conjectures.Collatz.ArcEndpoint",
+    "sha256": "0ec8da39add5405ba68d15d63d29a4040351a4afccd467b0f0d9e04fe94d93f4",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ArcEndpoint.lean#L3",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ArcEndpoint.lean",
+    "statement": "by\n  classical\n  exact (let seg : ℕ → (ℕ → ℕ) → (ℕ → ℕ) → Prop := fun n x a =>\n      (∀ i : ℕ, i ≤ n → x i % 2 = 1) ∧\n      (∀ i : ℕ, i < n → 0 < a i ∧ 2 ^ a i * x (i + 1) = 3 * x i + 1);\n    ∀ (n : ℕ) (x y a : ℕ → ℕ), seg n x a → seg n y a →\n      x n < 2 * 3 ^ n → y n < 2 * 3 ^ n → x n = y n)",
+    "statement_sha256": "b2407d37b6ac2c8b8d561a1eb6b1c06e3821dcc1ff06a0cb298bd740e7d46e49",
+    "route_id": "collatz-arc",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：中等】取任意整数 n≥0 和两列正奇数 x₀,…,xₙ 与 y₀,…,yₙ。对 0≤i<n，两列共用同一个正整数 aᵢ，分别满足 2^(aᵢ)x_{i+1}=3xᵢ+1 和 2^(aᵢ)y_{i+1}=3yᵢ+1。各列内部允许重复，aᵢ 没有统一上限。若 xₙ、yₙ 都严格小于 2·3ⁿ，证明这两个终点相等。高度限制只施加在终点。",
+      "en": "[Difficulty: medium] Take n≥0 and two paths of positive odd integers x₀,…,xₙ and y₀,…,yₙ. For every 0≤i<n the same positive integer aᵢ gives 2^(aᵢ)x_{i+1}=3xᵢ+1 and 2^(aᵢ)y_{i+1}=3yᵢ+1. Repetitions are allowed and there is no common cap on aᵢ. Require xₙ,yₙ<2·3ⁿ, with no other height condition. Prove xₙ=yₙ."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-arc-ancestor": {
+    "module": "Conjectures.Collatz.ArcAncestor",
+    "theorem": "Conjectures.Collatz.ArcAncestor",
+    "sha256": "df32f013816e6cb518a389b5a6edea3262a3906237c395445d2656a7c21845fe",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ArcAncestor.lean#L24",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ArcAncestor.lean",
+    "statement": "by\n  classical\n  exact (let seg : ℕ → (ℕ → ℕ) → (ℕ → ℕ) → Prop := fun n x a =>\n      (∀ i : ℕ, i ≤ n → x i % 2 = 1) ∧\n      (∀ i : ℕ, i < n → 0 < a i ∧ 2 ^ a i * x (i + 1) = 3 * x i + 1);\n    ∀ (n : ℕ) (x a : ℕ → ℕ), 0 < n → seg n x a →\n      2 * 3 ^ (n - 1) ≤ x 0 → x n < 2 * 3 ^ n →\n      3 ^ (n - 1) < 2 ^ (∑ i ∈ Finset.range n, a i))",
+    "statement_sha256": "a19ff1f136b8bf307288fc296524ca9db25b62369dbf7ac5dc25523ec96485e2",
+    "route_id": "collatz-arc",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：中等】取任意正整数 n，设 x₀,…,xₙ 为正奇数，允许同一点多次出现。对 0≤i<n，给定任意正整数 aᵢ，满足 2^(aᵢ)x_{i+1}=3xᵢ+1。假定起点 x₀≥2·3^(n−1)，终点 xₙ<2·3ⁿ，中间各点不设高度界。记 L 为这 n 条实际边的赋值 aᵢ 之和。证明 2^L>3^(n−1)，右端比较必须是严格不等式。",
+      "en": "[Difficulty: medium] Let n≥1. Take positive odd x₀,…,xₙ, allowing repeats, and positive integers aᵢ satisfying 2^(aᵢ)x_{i+1}=3xᵢ+1 for 0≤i<n. Assume x₀≥2·3^(n−1) and xₙ<2·3ⁿ, with no height bound on intermediate sites. If L sums aᵢ over these n edges, prove the strict inequality 2^L>3^(n−1)."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-arc-cost-cap": {
+    "module": "Conjectures.Collatz.ArcCostCap",
+    "theorem": "Conjectures.Collatz.ArcCostCap",
+    "sha256": "7c8f993a3f4b82b8391e3dc566ae419d96dc00d7b42563d375fd23ce3b09e499",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ArcCostCap.lean#L3",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ArcCostCap.lean",
+    "statement": "by\n  classical\n  exact (let seg : ℕ → (ℕ → ℕ) → (ℕ → ℕ) → Prop := fun n x a =>\n      (∀ i : ℕ, i ≤ n → x i % 2 = 1) ∧\n      (∀ i : ℕ, i < n → 0 < a i ∧ 2 ^ a i * x (i + 1) = 3 * x i + 1);\n    let arc : ℕ → (ℕ → ℕ) → (ℕ → ℕ) → Prop := fun K x a =>\n      0 < K ∧ seg (K - 1) x a ∧ Set.InjOn x (Set.Iio K);\n    let E : ℕ → (ℕ → ℕ) → ℕ := fun K a => ∑ i ∈ Finset.range (K - 1), (a i - 2);\n    let b : ℕ → (ℕ → ℕ) → ℕ := fun K a =>\n      ((Finset.range (K - 1)).filter fun i => 3 ≤ a i).card;\n    ∀ (K : ℕ) (x a : ℕ → ℕ) (m M : ℕ), arc K x a →\n      0 < m → (∀ i : ℕ, i < K → m ≤ x i ∧ x i ≤ M) →\n      2 ^ E K a * m ^ b K a ≤ M ^ b K a)",
+    "statement_sha256": "c342646ea0c0dfb6395e50850ab80e306143a48c5592a0fe9bfdaad6c2561248",
+    "route_id": "collatz-arc",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：中等】给定 K≥1 个互异正奇点 x₀,…,x_{K−1}，在每个 i<K−1 处有正整数 aᵢ 满足 2^(aᵢ)x_{i+1}=3xᵢ+1。设 m、M 为正整数，所有 K 个点都在闭区间 [m,M] 中，两端不必取到。令 b 是这 K−1 条边中 aᵢ≥3 的条数，E 是所有边上 max(aᵢ−2,0) 的总和。证明 2^E·m^b≤M^b，包括没有异常边的情形。",
+      "en": "[Difficulty: medium] Given K≥1 distinct positive odd x₀,…,x_{K−1}, let 2^(aᵢ)x_{i+1}=3xᵢ+1 for i<K−1 with positive integer aᵢ. All K sites lie in [m,M] for positive integers m,M, which need not be attained. Let b count the edges with aᵢ≥3 and E sum max(aᵢ−2,0) on all K−1 edges. Prove 2^E·m^b≤M^b, including b=0."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-arc-mean-weight": {
+    "module": "Conjectures.Collatz.ArcMeanWeight",
+    "theorem": "Conjectures.Collatz.ArcMeanWeight",
+    "sha256": "0428b22db85621a9598a96c65da5fd1ac684e65fe2d721511cce28f9bb32fd9d",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ArcMeanWeight.lean#L3",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ArcMeanWeight.lean",
+    "statement": "by\n  classical\n  exact (∀ (K : ℕ) (a : ℕ → ℕ) (α : ℝ), 0 < K →\n      (15849 : ℝ) / 10000 ≤ α → α ≤ (15850 : ℝ) / 10000 →\n      (∀ i : ℕ, i < K → 0 < a i) → a (K - 1) = 1 →\n      (∑ i ∈ Finset.range K, (a i : ℝ)) ≤ (α + 1 / 1000) * K →\n      let E := ∑ i ∈ Finset.range K, (a i - 2);\n      let D := (3 * α - (∑ i ∈ Finset.range K, max ((a i : ℝ) - α) 0) / K) / 4;\n      (100 * E ≤ K → 1 + (6 : ℝ) / 10000000 < 888 / 1000 * D) ∧\n      (50 * E ≤ K → 1 + (6 : ℝ) / 10000000 < 89 / 100 * D))",
+    "statement_sha256": "1a7f07fbece6c24657f5e4c0fdb98b25358d2bfdfb14cd8e660b8b19b1be6402",
+    "route_id": "collatz-arc",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：中等】取 K≥1 个正整数 a₀,…,a_{K−1}，末项为 1。设实数 1.5849≤α≤1.5850，且这 K 项的算术平均不超过 α+0.001。记 E=∑max(aᵢ−2,0)，D=(3α−∑max(aᵢ−α,0)/K)/4，两个和都包括末项。证明两条蕴含。若 100E≤K，则 0.888D>1+6·10⁻⁷。若 50E≤K，则 0.89D>1+6·10⁻⁷。无需轨道假设。",
+      "en": "[Difficulty: medium] Take K≥1 positive integers a₀,…,a_{K−1} ending in 1. Let real α satisfy 1.5849≤α≤1.5850 and assume their mean is at most α+0.001. Set E=∑max(aᵢ−2,0) and D=(3α−∑max(aᵢ−α,0)/K)/4 using all K terms. Show 0.888D>1+6·10⁻⁷ if 100E≤K, and 0.89D>1+6·10⁻⁷ if 50E≤K. No orbit assumption is needed."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-arc-square-excess": {
+    "module": "Conjectures.Collatz.ArcSquareExcess",
+    "theorem": "Conjectures.Collatz.ArcSquareExcess",
+    "sha256": "d7c837f93e5d76a67d38c7dce0e9eccecbefdde3b6479b8af00765b7278aea5b",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ArcSquareExcess.lean#L3",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ArcSquareExcess.lean",
+    "statement": "by\n  classical\n  exact (let seg : ℕ → (ℕ → ℕ) → (ℕ → ℕ) → Prop := fun n x a =>\n      (∀ i : ℕ, i ≤ n → x i % 2 = 1) ∧\n      (∀ i : ℕ, i < n → 0 < a i ∧ 2 ^ a i * x (i + 1) = 3 * x i + 1);\n    let arc : ℕ → (ℕ → ℕ) → (ℕ → ℕ) → Prop := fun K x a =>\n      0 < K ∧ seg (K - 1) x a ∧ Set.InjOn x (Set.Iio K);\n    let E : ℕ → (ℕ → ℕ) → ℕ := fun K a => ∑ i ∈ Finset.range (K - 1), (a i - 2);\n    let M : ℕ → (ℕ → ℕ) → ℕ := fun K x => (Finset.range K).sup x;\n    let bulk : ℕ → ℝ → Prop := fun N C =>\n      ∀ (K : ℕ) (x a : ℕ → ℕ), N ≤ K → arc K x a → M K x ≤ K ^ 2 →\n      100 * E K a ≤ K →\n      (K : ℝ) ≤ C * (M K x : ℝ) ^\n        ((49284 : ℝ) / 100000 + 16 * (888 / 1000) * (E K a : ℝ) / K);\n    ∀ (N : ℕ) (C : ℝ), 0 < N → 0 < C →\n      bulk N C → C < (N : ℝ) ^ ((7 : ℝ) / 62500) →\n      ∀ (K : ℕ) (x a : ℕ → ℕ), N ≤ K → arc K x a → M K x ≤ K ^ 2 →\n      K < 2000 * E K a)",
+    "statement_sha256": "0c143c9038958abf974d225ee57f6b564cfafa37fde19da8aa2e0005d7c08378",
+    "route_id": "collatz-arc",
+    "role": "conditional",
+    "plain_statement": {
+      "zh": "【难度：中等】取整数 N≥1 和实数 0<C<N^(7/62500)。考虑所有 K≥N 的互异正奇点列 x₀,…,x_{K−1}，每条边 i<K−1 满足 2^(aᵢ)x_{i+1}=3xᵢ+1，aᵢ 为正整数，最大奇点 M≤K²。记 E=∑max(aᵢ−2,0)，和只计这 K−1 条边。假设对所有这样的弧，只要 100E≤K 就有 K≤C M^(0.49284+16·0.888E/K)。证明所有这些弧均满足 2000E>K。",
+      "en": "[Difficulty: medium] Fix integer N≥1 and real 0<C<N^(7/62500). For every K≥N take distinct positive odd x₀,…,x_{K−1} of maximum M≤K², with 2^(aᵢ)x_{i+1}=3xᵢ+1 for positive integers aᵢ on i<K−1. Set E=∑max(aᵢ−2,0) on these K−1 edges. Assume uniformly that 100E≤K implies K≤C M^(0.49284+16·0.888E/K). Prove 2000E>K for all such arcs."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-arc-run": {
+    "module": "Conjectures.Collatz.ArcRun",
+    "theorem": "Conjectures.Collatz.ArcRun",
+    "sha256": "a7c25ade208ba53e7fb2b91aee254e12f6fd108056dbaa97671b7c24749be9ad",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ArcRun.lean#L38",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ArcRun.lean",
+    "statement": "by\n  classical\n  exact (let run : ℕ → ℕ → ℕ → ℕ → ℕ → Prop := fun q p z u v =>\n      0 < u ∧ 0 < v ∧ q % 4 = 3 ∧ p % 8 = 1 ∧ 1 < p ∧ z % 4 = 3 ∧\n      2 ^ u * (p + 1) = 3 ^ u * (q + 1) ∧\n      4 ^ v * (z - 1) = 3 ^ v * (p - 1); (∀ q p z u v : ℕ, run q p z u v ↔\n      (0 < u ∧ 0 < v ∧ q % 4 = 3 ∧ z % 4 = 3 ∧\n      ∃ x : ℕ → ℕ, x 0 = q ∧ x u = p ∧ x (u + v) = z ∧\n        (∀ i : ℕ, i ≤ u + v → 1 < x i ∧ x i % 2 = 1) ∧\n        (∀ i : ℕ, i < u → 2 * x (i + 1) = 3 * x i + 1) ∧\n        (∀ j : ℕ, j < v → 4 * x (u + j + 1) = 3 * x (u + j) + 1))))",
+    "statement_sha256": "f021216670bd7d2b34b5a224f2d6a16682566eac3066d057c4d1347ed92e420e",
+    "route_id": "collatz-arc",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：中等】给定自然数 q、p、z、u、v。证明以下两种描述等价。两者都要求 u,v≥1，谷 q,z 均为 3 模 4。第一种要求峰 p>1 且为 1 模 8，并有 2^u(p+1)=3^u(q+1)、4^v(z−1)=3^v(p−1)。第二种要求存在一列大于 1 的奇点，从 q 开始，前 u 步每步 x 变为 (3x+1)/2，到达 p，接着 v 步每步 x 变为 (3x+1)/4，到达 z。点不必互异。",
+      "en": "[Difficulty: medium] For naturals q,p,z,u,v prove equivalence of two descriptions. Both require u,v≥1 and troughs q,z≡3 modulo 4. The first requires p>1, p≡1 modulo 8, 2^u(p+1)=3^u(q+1) and 4^v(z−1)=3^v(p−1). The second requires a path of odd sites >1 from q to p in u steps x↦(3x+1)/2 and then to z in v steps x↦(3x+1)/4. Sites may repeat."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-arc-offset": {
+    "module": "Conjectures.Collatz.ArcOffset",
+    "theorem": "Conjectures.Collatz.ArcOffset",
+    "sha256": "081bd626ddde789afb18a6231d67fec1ee2d9b023826f601776f88f436d5badc",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ArcOffset.lean#L3",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ArcOffset.lean",
+    "statement": "by\n  classical\n  exact (let run : ℕ → ℕ → ℕ → ℕ → ℕ → Prop := fun q p z u v =>\n      0 < u ∧ 0 < v ∧ q % 4 = 3 ∧ p % 8 = 1 ∧ 1 < p ∧ z % 4 = 3 ∧\n      2 ^ u * (p + 1) = 3 ^ u * (q + 1) ∧\n      4 ^ v * (z - 1) = 3 ^ v * (p - 1);\n    ∀ q p z u v : ℕ, run q p z u v →\n      2 ^ (u + 2 * v) * z = 3 ^ (u + v) * q +\n        3 ^ v * (3 ^ u - 2 ^ u) + 2 ^ u * (4 ^ v - 3 ^ v) ∧\n      3 ^ (u + v) * q < 2 ^ (u + 2 * v) * z)",
+    "statement_sha256": "456aa7ad2d853a6726d1aaa0dc0d5e86949742e00fb91731dc8549f3181e5485",
+    "route_id": "collatz-arc",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：简单】设两个谷 q、z 和一个峰 p 是自然数，u、v 是正整数。要求 q,z 均为 3 模 4，p>1 且为 1 模 8。假定升降段的两个端点等式 2^u(p+1)=3^u(q+1) 与 4^v(z−1)=3^v(p−1) 成立。证明 2^(u+2v)z=3^(u+v)q+3^v(3^u−2^u)+2^u(4^v−3^v)，并证明 3^(u+v)q<2^(u+2v)z。两谷的大小顺序不作假设。",
+      "en": "[Difficulty: simple] Let the troughs q,z and peak p be natural numbers, u,v positive integers, q,z≡3 modulo 4, p>1 and p≡1 modulo 8. Assume 2^u(p+1)=3^u(q+1) and 4^v(z−1)=3^v(p−1). Prove 2^(u+2v)z=3^(u+v)q+3^v(3^u−2^u)+2^u(4^v−3^v) and 3^(u+v)q<2^(u+2v)z. No order between the troughs is assumed."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-arc-forward-control": {
+    "module": "Conjectures.Collatz.ArcForwardControl",
+    "theorem": "Conjectures.Collatz.ArcForwardControl",
+    "sha256": "69f2995b2bf0b7b004bf6c6578a5b59109a9ec23be865779b15a2c82df0d3894",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ArcForwardControl.lean#L70",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ArcForwardControl.lean",
+    "statement": "by\n  classical\n  exact (let run : ℕ → ℕ → ℕ → ℕ → ℕ → Prop := fun q p z u v =>\n      0 < u ∧ 0 < v ∧ q % 4 = 3 ∧ p % 8 = 1 ∧ 1 < p ∧ z % 4 = 3 ∧\n      2 ^ u * (p + 1) = 3 ^ u * (q + 1) ∧\n      4 ^ v * (z - 1) = 3 ^ v * (p - 1);\n    let path : ℕ → (ℕ → ℕ) → (ℕ → ℕ) → (ℕ → ℕ) → (ℕ → ℕ) → Prop :=\n      fun r Q P u v => ∀ i : ℕ, i < r → run (Q i) (P i) (Q (i + 1)) (u i) (v i);\n    let R : (ℕ → ℕ) → (ℕ → ℕ) → ℕ → ℕ → ℕ :=\n      fun u v s t => ∑ i ∈ Finset.Ico s t, (u i + v i);\n    let S : (ℕ → ℕ) → (ℕ → ℕ) → ℕ → ℕ → ℕ :=\n      fun u v s t => ∑ i ∈ Finset.Ico s t, (u i + 2 * v i);\n    let eligible : ℕ → (ℕ → ℕ) → (ℕ → ℕ) → (ℕ → ℕ) → (ℕ → ℕ) → Prop :=\n      fun d Q P u v => 0 < d ∧ path d Q P u v ∧ 2 ^ 74 ≤ Q 0 ∧\n        Set.InjOn Q (Set.Iic d) ∧ (∀ j : ℕ, 0 < j → j ≤ d →\n          Q 0 < Q j ∧ (2 : ℕ) ^ S u v 0 j < 3 ^ R u v 0 j);\n    ∀ d : ℕ, 25 ≤ d →\n      let Q : ℕ → ℕ := fun i => 9 ^ i * 2 ^ (3 * (d - i) + 2) - 5;\n      let P : ℕ → ℕ := fun i => (3 * Q i + 1) / 2;\n      eligible d Q P (fun _ => 1) (fun _ => 1) ∧\n      (d = 25 → 4 ^ (d - 1) * Q 0 < 37 ^ (d - 1)))",
+    "statement_sha256": "3a9bb6843ede473cb9b933dace07a779a265884b7e51097bc2706c1f6f1b09b1",
+    "route_id": "collatz-arc",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：中等】取整数 d≥25，对 0≤i≤d 令 Qᵢ=9ⁱ·2^(3(d−i)+2)−5，对 i<d 令 Pᵢ=⌊(3Qᵢ+1)/2⌋。证明这 d 段满足合格前向窗口的条件。所有谷 Qᵢ 是互异正整数且为 3 模 4，Q₀≥2⁷⁴，其余谷都更高。每个峰 Pᵢ>1 且为 1 模 8，满足 2Pᵢ=3Qᵢ+1 和 4Q_{i+1}=3Pᵢ+1。每个 1≤j≤d 的前 j 段的累计斜率 (9/8)^j 都大于 1。另证 d=25 时有 4²⁴Q₀<37²⁴。",
+      "en": "[Difficulty: medium] For integer d≥25 set Qᵢ=9ⁱ·2^(3(d−i)+2)−5 for 0≤i≤d and Pᵢ=⌊(3Qᵢ+1)/2⌋ for i<d. Prove the troughs are distinct positive integers ≡3 mod 4 with Q₀≥2⁷⁴ and all others higher. Show Pᵢ>1, Pᵢ≡1 mod 8, 2Pᵢ=3Qᵢ+1 and 4Q_{i+1}=3Pᵢ+1. Each nonempty j-run prefix must have slope (9/8)^j>1. Also prove 4²⁴Q₀<37²⁴ for d=25."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-arc-period-ceiling": {
+    "module": "Conjectures.Collatz.ArcPeriodCeiling",
+    "theorem": "Conjectures.Collatz.ArcPeriodCeiling",
+    "sha256": "d0e206a5825cb01118ba8cd41207ce49784b81e873c30ab089cb4ac167cb49a8",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ArcPeriodCeiling.lean#L3",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ArcPeriodCeiling.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let seg : ℕ → (ℕ → ℕ) → (ℕ → ℕ) → Prop := fun n x a =>\n      (∀ i : ℕ, i ≤ n → x i % 2 = 1) ∧\n      (∀ i : ℕ, i < n → 0 < a i ∧ 2 ^ a i * x (i + 1) = 3 * x i + 1);\n    let cyc : ℕ → (ℕ → ℕ) → (ℕ → ℕ) → Prop := fun K x a =>\n      0 < K ∧ seg K x a ∧ x K = x 0 ∧ Set.InjOn x (Set.Iio K) ∧\n      (∀ i : ℕ, i < K → 1 < x i ∧ a i ≤ 2);\n    ∀ (K : ℕ) (x a : ℕ → ℕ), cyc K x a →\n      x 0 ≤ 4 ^ K - 3 ^ K ∧ (∃ n : ℕ, 0 < n ∧ n ≤ 2 * K ∧ Tn n (x 0) = x 0))",
+    "statement_sha256": "bd7496f7e73322d7ebf49b6a8dc3a2355ed7228c311773823a71266d8c578a9a",
+    "route_id": "collatz-arc",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：中等】取整数 K≥1，令 x₀,…,x_{K−1} 为互异且大于 1 的正奇数，x_K=x₀。假设对每个 0≤i<K，包括最后一条回边，都有 aᵢ∈{1,2} 使 2^(aᵢ)x_{i+1}=3xᵢ+1。定义快捷映射 T 对偶数取 x/2，对奇数取 (3x+1)/2。证明 x₀≤4^K−3^K，并证明存在整数 1≤n≤2K，使从 x₀ 连续应用 T 共 n 次后回到 x₀。无需 n 是最短返回时间。",
+      "en": "[Difficulty: medium] Take K≥1 distinct positive odd sites x₀,…,x_{K−1} above 1 and x_K=x₀. Assume 2^(aᵢ)x_{i+1}=3xᵢ+1 with aᵢ∈{1,2} for all 0≤i<K including the return edge. Let T send even x to x/2 and odd x to (3x+1)/2. Show x₀≤4^K−3^K and that some 1≤n≤2K iterations of T return x₀ to itself. The return need not be the shortest."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-basin-disjoint": {
+    "module": "Conjectures.Collatz.BasinDisjoint",
+    "theorem": "Conjectures.Collatz.BasinDisjoint",
+    "sha256": "a5910e68733a7d5065e1781c668a784fa4e8b2d001b55f3ab1203d828e56ef14",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/BasinDisjoint.lean#L3",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/BasinDisjoint.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let R : ℕ → ℕ → Prop := fun x t => ∃ k : ℕ, Tn k x = t; let cnt : ℕ → (ℕ → Prop) → ℕ := fun n p => (@Finset.filter ℕ p (fun i => Classical.propDecidable (p i)) (Finset.range n)).card; let F : ℕ → ℕ → ℝ := fun t X => (cnt X (fun i => R (i + 1) t) : ℝ); ∀ t : ℕ, ¬ R t 1 → ∀ X : ℕ, F 1 X + F t X ≤ X)",
+    "statement_sha256": "7fcf5a78851c5fc25475fcabacc0b63688dfba152213bf0da6e559253bdd9aed",
+    "route_id": "collatz-basin",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：中等】令快捷 Collatz 映射 T 在偶数处除以 2，在奇数 n 处取 (3n+1)/2。记 F(t,X) 为 [1,X] 内能经有限次 T 迭代访问 t 的不同正整数起点数，访问可发生在第 0 步。对任意自然数 t，若从 t 出发始终访问不到 1，证明对每个自然数 X 都有 F(1,X)+F(t,X)≤X。目标 t 可以是 0，X=0 时区间为空。",
+      "en": "[Difficulty: medium] The shortcut Collatz map T halves evens and sends odd n to (3n+1)/2. Let F(t,X) count distinct positive starts in [1,X] visiting t under T at any finite time including zero. For any natural t that never visits 1, prove F(1,X)+F(t,X)≤X for every natural X. Allow t=0 and the empty interval at X=0."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-basin-dense-to-o1": {
+    "module": "Conjectures.Collatz.BasinDenseToO1",
+    "theorem": "Conjectures.Collatz.BasinDenseToO1",
+    "sha256": "297c44be880ec19ef973e9ce147fb65a800ad76fd9323b1dd4e9e1cc7f4e39f2",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/BasinDenseToO1.lean#L3",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/BasinDenseToO1.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let R : ℕ → ℕ → Prop := fun x t => ∃ k : ℕ, Tn k x = t; let cnt : ℕ → (ℕ → Prop) → ℕ := fun n p => (@Finset.filter ℕ p (fun i => Classical.propDecidable (p i)) (Finset.range n)).card; let F : ℕ → ℕ → ℝ := fun t X => (cnt X (fun i => R (i + 1) t) : ℝ); (∀ t : ℕ, 0 < t → t % 2 = 1 → t % 3 ≠ 0 → ∃ c : ℝ, 0 < c ∧ ∃ A : ℕ, ∀ X : ℕ, A ≤ X → c * X ≤ F t X) → (∀ ε : ℝ, 0 < ε → ∀ A : ℕ, ∃ X H : ℕ, A ≤ X ∧ 0 < X ∧ (1 - ε) * X ≤ (cnt X (fun i => ∃ k : ℕ, k ≤ H ∧ Tn k (i + 1) = 1) : ℝ)) → (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; ∀ x : ℕ, x ≥ 1 → ∃ k : ℕ, Tn k x = 1))",
+    "statement_sha256": "cbd383515c1546192d956ae9b466c18620e6b05b9c1297f58d826202edf42d6c",
+    "route_id": "collatz-basin",
+    "role": "conditional",
+    "plain_statement": {
+      "zh": "【难度：中等】快捷 Collatz 映射 T 将偶数除以 2，将奇数 n 送至 (3n+1)/2，访问允许 0 步。假设对每个与 6 互素的正目标 t，存在 c>0，使每个充分大整数 X 的 [1,X] 内至少 cX 个不同起点最终访问 t。又假设对每个 ε>0，存在任意大的正整数 X 及相应自然数 H，使 [1,X] 内至少 (1−ε)X 个不同起点在 H 步以内访问 1。证明每个正整数都最终访问 1。",
+      "en": "[Difficulty: medium] T halves evens and sends odd n to (3n+1)/2. Visits include time zero. Assume each positive t coprime to 6 has c>0 such that for all large integer X at least cX starts in [1,X] ever visit t. Assume for every ε>0 arbitrarily large positive integers X admit a natural H with at least (1−ε)X starts in [1,X] visiting 1 by H. Prove every positive start eventually visits 1."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-basin-cell-transfer": {
+    "module": "Conjectures.Collatz.BasinCellTransfer",
+    "theorem": "Conjectures.Collatz.BasinCellTransfer",
+    "sha256": "01170200b48950b65166e116585d4ffb27884fac587db2cd46bf63463a4bdfd6",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/BasinCellTransfer.lean#L305",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/BasinCellTransfer.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let R : ℕ → ℕ → Prop := fun x t => ∃ k : ℕ, Tn k x = t; let cnt : ℕ → (ℕ → Prop) → ℕ := fun n p => (@Finset.filter ℕ p (fun i => Classical.propDecidable (p i)) (Finset.range n)).card; let F : ℕ → ℕ → ℝ := fun t X => (cnt X (fun i => R (i + 1) t) : ℝ); let L : ℕ → ℕ := fun X => Nat.ceil (Real.exp (Real.rpow (Real.log X) (1 / 9))); let K : ℕ → ℕ := fun X => Nat.floor ((2 * (X : ℝ)) / Real.rpow (Real.log X) (1 / 10)) / L X; let hi : ℕ → ℕ → ℕ → ℕ → ℕ := fun t X l k => cnt k (fun j => ∃ i : ℕ, i < l ∧ R (X + 1 + j * l + i) t); let lo : ℕ → ℕ → ℕ → ℕ → ℕ := fun t X l k => cnt k (fun j => ∀ i : ℕ, i < l → R (X + 1 + j * l + i) t); let bad : ℕ → ℕ → ℕ → ℕ → ℕ := fun X l k h => cnt ((k - 1) * l) (fun j => ¬ ∀ i : ℕ, i < 2 * l → Tn h (X + 1 + j + i) = Tn h (X + 1 + j)); (∀ t : ℕ, 0 < t → ∀ ε : ℝ, 0 < ε → ∃ A : ℕ, ∀ X : ℕ, A ≤ X → 0 < X ∧ 0 < L X ∧ 0 < K X ∧ K X * L X ≤ X ∧ ∃ h : ℕ, t * 2 ^ h ≤ X ∧ (L X : ℝ) + bad X (L X) (K X) h ≤ ε * (K X : ℝ) * L X) → (∀ t : ℕ, 0 < t → ∀ ε : ℝ, 0 < ε → ∃ A : ℕ, ∀ X : ℕ, A ≤ X → ∃ u v : ℝ, ∀ y : ℕ, y ≤ 2 * X → |F t y - (u * y + v)| ≤ ε * (K X : ℝ) * L X) → ∀ t : ℕ, 0 < t → ∀ ε : ℝ, 0 < ε → ∃ A : ℕ, ∀ X : ℕ, A ≤ X → 0 < X ∧ 0 < L X ∧ 0 < K X ∧ F t (2 * X) / (2 * (X : ℝ)) - ε ≤ (lo t X (L X) (K X) : ℝ) / K X ∧ (hi t X (L X) (K X) : ℝ) / K X ≤ F t (2 * X) / (2 * (X : ℝ)) + ε)",
+    "statement_sha256": "2cd4eb2911c27285f1b74b32cca5ad3ff9172abfb1c351d34237ec89aee662ee",
+    "route_id": "collatz-basin",
+    "role": "conditional",
+    "plain_statement": {
+      "zh": "【难度：困难】快捷 T 对偶数减半，对奇数 n 取 (3n+1)/2。令 z=ln X，L=⌈exp(z^(1/9))⌉，K=⌊⌊2X/z^(1/10)⌋/L⌋，M=KL。在 (X,X+M] 的 K 个等长格中，D,U 分别为全部起点、至少一个起点最终访问 t 的格数，含 0 步。P 为 [1,2X] 的访问比例。假设每个固定正整数 t 在充分大的整数 X 上有 0<M≤X，有自然数 h 使 t·2^h≤X，前 K−1 格内从 n 起连续 2L 个起点在 h 步后终点不全相同的 n 的个数加 L 为 o(M)，且访问 t 的前缀计数在 [0,2X] 上有统一误差 o(M) 的仿射拟合。证明对每个正整数 t 和 ε>0，最终 X,L,K>0 且 P−ε≤D/K，U/K≤P+ε。",
+      "en": "[Difficulty: hard] T(n)=n/2 if even, (3n+1)/2 if odd. z=ln X,L=⌈exp(z^(1/9))⌉,K=⌊⌊2X/z^(1/10)⌋/L⌋,M=KL. For each t≥1 assume eventually 0<M≤X and some h with t·2^h≤X, L+B=o(M). B counts n in (X,X+M−L] where n through n+2L−1 do not all merge by h. Assume prefix counts to t fit a line on [0,2X] within o(M). Prove all-hit and any-hit rates of K equal cells in (X,X+M] match the visit rate to t in [1,2X] up to o(1)."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-basin-cells-to-dense": {
+    "module": "Conjectures.Collatz.BasinCellsToDense",
+    "theorem": "Conjectures.Collatz.BasinCellsToDense",
+    "sha256": "46bfdcc95e60bd81da198f468070b540d94915ea2f94f3f962510cedf5a74aec",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/BasinCellsToDense.lean#L3",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/BasinCellsToDense.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let R : ℕ → ℕ → Prop := fun x t => ∃ k : ℕ, Tn k x = t; let cnt : ℕ → (ℕ → Prop) → ℕ := fun n p => (@Finset.filter ℕ p (fun i => Classical.propDecidable (p i)) (Finset.range n)).card; let F : ℕ → ℕ → ℝ := fun t X => (cnt X (fun i => R (i + 1) t) : ℝ); let L : ℕ → ℕ := fun X => Nat.ceil (Real.exp (Real.rpow (Real.log X) (1 / 9))); let K : ℕ → ℕ := fun X => Nat.floor ((2 * (X : ℝ)) / Real.rpow (Real.log X) (1 / 10)) / L X; let hi : ℕ → ℕ → ℕ → ℕ → ℕ := fun t X l k => cnt k (fun j => ∃ i : ℕ, i < l ∧ R (X + 1 + j * l + i) t); let lo : ℕ → ℕ → ℕ → ℕ → ℕ := fun t X l k => cnt k (fun j => ∀ i : ℕ, i < l → R (X + 1 + j * l + i) t); (∀ t : ℕ, 0 < t → ∀ ε : ℝ, 0 < ε → ∃ A : ℕ, ∀ X : ℕ, A ≤ X → 0 < X ∧ 0 < L X ∧ 0 < K X ∧ F t (2 * X) / (2 * (X : ℝ)) - ε ≤ (lo t X (L X) (K X) : ℝ) / K X ∧ (hi t X (L X) (K X) : ℝ) / K X ≤ F t (2 * X) / (2 * (X : ℝ)) + ε) → (∀ ε : ℝ, 0 < ε → ∀ A : ℕ, ∃ X : ℕ, A ≤ X ∧ 0 < X ∧ 0 < K X ∧ (1 - ε) * (K X : ℝ) ≤ hi 1 X (L X) (K X)) → ∀ ε : ℝ, 0 < ε → ∀ A : ℕ, ∃ X H : ℕ, A ≤ X ∧ 0 < X ∧ (1 - ε) * X ≤ (cnt X (fun i => ∃ k : ℕ, k ≤ H ∧ Tn k (i + 1) = 1) : ℝ))",
+    "statement_sha256": "c7bb7f2bd80485ff306f0b03457f94ea79cb7d766b573a52999d8838bdd4c5d6",
+    "route_id": "collatz-basin",
+    "role": "conditional",
+    "plain_statement": {
+      "zh": "【难度：中等】快捷 T 对偶数减半，对奇数 n 取 (3n+1)/2，访问含 0 步。令 z=ln X，L=⌈exp(z^(1/9))⌉，K=⌊⌊2X/z^(1/10)⌋/L⌋。对每个固定正目标 t，假设充分大整数 X 上 L,K>0，且 (X,X+KL] 的 K 个等长格中，全部起点访问 t 和至少一个起点访问 t 的两种格子占比，与 [1,2X] 中访问 t 的起点比例之差都趋于 0。再假设对每个 ε>0，有任意大正整数 X，K>0，至少 (1−ε)K 格含访问 1 的起点。证明每个 ε>0 下有任意大正整数 Y 及相应自然数 H，使 [1,Y] 内至少 (1−ε)Y 个起点在 H 步以内到达 1。",
+      "en": "[Difficulty: medium] T(n)=n/2 if even, (3n+1)/2 if odd. z=ln X,L=⌈exp(z^(1/9))⌉,K=⌊⌊2X/z^(1/10)⌋/L⌋. Count time zero. Assume K>0 eventually. For each t≥1 assume all-hit and any-hit fractions of K equal cells in (X,X+KL] differ by o(1) from the visit fraction to t in [1,2X]. If the any-hit fraction for 1 tends to 1 along some X→∞, prove (1−o(1))Y starts in [1,Y] reach 1 by a common H(Y) along some Y→∞."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-basin-gate-choice": {
+    "module": "Conjectures.Collatz.BasinGateChoice",
+    "theorem": "Conjectures.Collatz.BasinGateChoice",
+    "sha256": "1dfe8dbd7c55ac69357ec85e44e964ab90a6cf5777d9ed93db259e25c4ea3a11",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/BasinGateChoice.lean#L5",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/BasinGateChoice.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let R : ℕ → ℕ → Prop := fun x t => ∃ k : ℕ, Tn k x = t; let g : ℕ → ℕ := fun i => (4 ^ (3 * i + 2) - 1) / 3; ∀ k : ℕ, ∀ S : Finset ℕ, S.card ≤ k → (∀ s ∈ S, 1 < s ∧ s % 2 = 1) → ∃ i : ℕ, i ≤ k ∧ ∀ x : ℕ, R x (g i) → R x 1 ∧ ∀ s ∈ S, ¬ R x s)",
+    "statement_sha256": "3659e10eb3e064137c33702afd928a11697822fc69039862f9268d1fa8dcc6f9",
+    "route_id": "collatz-basin",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：中等】快捷 Collatz 映射 T 将偶数除以 2，将奇数 n 送至 (3n+1)/2。若某个有限次迭代值等于目标，就称为访问，允许第 0 步。令 gᵢ=(4^(3i+2)−1)/3。对任意自然数 k 和任意由至多 k 个大于 1 的奇数组成的集合 S，证明存在 0≤i≤k，使每个访问 gᵢ 的自然数起点 x 都能到达 1，且从不访问 S 中的任何元素。允许 S 为空，不假定它的元素能到达 1。",
+      "en": "[Difficulty: medium] T halves evens and sends odd n to (3n+1)/2. Visits include time zero. Let gᵢ=(4^(3i+2)−1)/3. For any natural k and any set S of at most k odd integers greater than 1, prove there exists an index 0≤i≤k such that every natural start x visiting gᵢ reaches 1 and never visits any member of S. S may be empty and its elements need not reach 1."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-basin-gate-gap": {
+    "module": "Conjectures.Collatz.BasinGateGap",
+    "theorem": "Conjectures.Collatz.BasinGateGap",
+    "sha256": "eaa8afbe7e1ddce415662b0be9ed393f5a826968c2437fa79d298c5926edebe0",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/BasinGateGap.lean#L111",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/BasinGateGap.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let R : ℕ → ℕ → Prop := fun x t => ∃ k : ℕ, Tn k x = t; let cnt : ℕ → (ℕ → Prop) → ℕ := fun n p => (@Finset.filter ℕ p (fun i => Classical.propDecidable (p i)) (Finset.range n)).card; let F : ℕ → ℕ → ℝ := fun t X => (cnt X (fun i => R (i + 1) t) : ℝ); let L : ℕ → ℕ := fun X => Nat.ceil (Real.exp (Real.rpow (Real.log X) (1 / 9))); let K : ℕ → ℕ := fun X => Nat.floor ((2 * (X : ℝ)) / Real.rpow (Real.log X) (1 / 10)) / L X; let hi : ℕ → ℕ → ℕ → ℕ → ℕ := fun t X l k => cnt k (fun j => ∃ i : ℕ, i < l ∧ R (X + 1 + j * l + i) t); let lo : ℕ → ℕ → ℕ → ℕ → ℕ := fun t X l k => cnt k (fun j => ∀ i : ℕ, i < l → R (X + 1 + j * l + i) t); (∀ t : ℕ, 0 < t → t % 2 = 1 → t % 3 ≠ 0 → ∃ c : ℝ, 0 < c ∧ ∃ A : ℕ, ∀ X : ℕ, A ≤ X → c * X ≤ F t X) → (∀ t : ℕ, 0 < t → ∀ ε : ℝ, 0 < ε → ∃ A : ℕ, ∀ X : ℕ, A ≤ X → 0 < X ∧ 0 < L X ∧ 0 < K X ∧ F t (2 * X) / (2 * (X : ℝ)) - ε ≤ (lo t X (L X) (K X) : ℝ) / K X ∧ (hi t X (L X) (K X) : ℝ) / K X ≤ F t (2 * X) / (2 * (X : ℝ)) + ε) → ∀ k : ℕ, ∃ δ : ℝ, 0 < δ ∧ ∃ A : ℕ, ∀ X : ℕ, A ≤ X → 0 < K X ∧ (∀ S : Finset ℕ, S.card ≤ k → (∀ s ∈ S, 1 < s ∧ s % 2 = 1) → δ * (K X : ℝ) ≤ (cnt (K X) (fun j => ∀ i : ℕ, i < L X → R (X + 1 + j * L X + i) 1 ∧ ∀ s ∈ S, ¬ R (X + 1 + j * L X + i) s) : ℝ)))",
+    "statement_sha256": "0d1fba49ae98a301e4d213402b9208b53d6b17fc508c1bd9b66b4757212f7259",
+    "route_id": "collatz-basin",
+    "role": "conditional",
+    "plain_statement": {
+      "zh": "【难度：困难】快捷 T 对偶数减半，对奇数 n 取 (3n+1)/2，访问含 0 步。令 z=ln X，L=⌈exp(z^(1/9))⌉，K=⌊⌊2X/z^(1/10)⌋/L⌋。假设每个与 6 互素的正目标都有正下前驱密度。又假设每个固定正目标 t 在充分大整数 X 上有 L,K>0，且 (X,X+KL] 的 K 个等长格中全部起点访问 t 和至少一个起点访问 t 的两种格子占比，与 [1,2X] 中访问 t 的起点比例之差都趋于 0。证明每个固定自然数 k 都有 δ>0，使所有充分大 X 上 K>0，任取至多 k 个大于 1 的奇数作入口，至少 δK 格内每个起点都到 1 且从不访问任何所选入口。入口可随 X 改选。",
+      "en": "[Difficulty: hard] T(n)=n/2 if even, (3n+1)/2 if odd. z=ln X,L=⌈exp(z^(1/9))⌉,K=⌊⌊2X/z^(1/10)⌋/L⌋. Assume positive lower predecessor density if gcd(t,6)=1. For t≥1 assume K>0 eventually and all-hit and any-hit fractions of K equal cells in (X,X+KL] match the visit rate to t in [1,2X] up to o(1). For k≥0 prove some δ>0 works for all large X and any ≤k odd gates >1. In ≥δK cells all starts reach 1 avoiding them."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-escape-block": {
+    "module": "Conjectures.Collatz.EscapeBlock",
+    "theorem": "Conjectures.Collatz.EscapeBlock",
+    "sha256": "2547adae1df371dd95fe27d0804433ce03da95a78fc47e5585f59e4ca42f97b9",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/EscapeBlock.lean#L83",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/EscapeBlock.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let S : ℕ → ℕ := fun k => ∑ s ∈ Finset.range (k + 1), min (k.choose s) (2 * 3 ^ s); ∀ k q : ℕ, ∀ A : Finset ℕ, (∀ n ∈ A, q * 2 ^ k ≤ n ∧ n < (q + 1) * 2 ^ k) → Set.InjOn (Tn k) (↑A : Set ℕ) → A.card ≤ S k)",
+    "statement_sha256": "da38da32997eca27dceb0dc2f8d825e8542b2086511a17187583426ecb3f31af",
+    "route_id": "collatz-escape",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：中等】在非负整数上，偶数 n 经 T 变为 n/2，奇数 n 变为 (3n+1)/2。对任意非负整数 k、q，令 A 为 [q·2^k,(q+1)·2^k) 中任意有限整数集。假设 A 中不同元素经过恰好 k 步所得的值两两不同，零步保持原值。令 C(k,s) 为二项式系数。证明 |A|≤S(k)，其中 S(k) 是 s 从 0 到 k 的各项 min{C(k,s),2·3^s} 之和。",
+      "en": "[Difficulty: medium] On nonnegative integers let T(n)=n/2 for even n and (3n+1)/2 for odd n. For integers k,q≥0 take a finite set A of integers in [q·2^k,(q+1)·2^k). Assume T^k takes distinct values on distinct elements of A, with T^0 the identity. Prove |A|≤S(k), where S(k) sums min{C(k,s),2·3^s} over s=0,…,k and C denotes the binomial coefficient."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-escape-window": {
+    "module": "Conjectures.Collatz.EscapeWindow",
+    "theorem": "Conjectures.Collatz.EscapeWindow",
+    "sha256": "a60addaf559c3b9fbf352f7b38df31d3f4cb165f231f0b8dd322e9fd48e0835d",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/EscapeWindow.lean#L67",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/EscapeWindow.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let S : ℕ → ℕ := fun k => ∑ s ∈ Finset.range (k + 1), min (k.choose s) (2 * 3 ^ s); ∀ k a : ℕ, ∀ A : Finset ℕ, (∀ n ∈ A, a ≤ n ∧ n < a + 2 ^ k) → Set.InjOn (Tn k) (↑A : Set ℕ) → A.card ≤ 2 * S k)",
+    "statement_sha256": "00c87553df37d4ecb157dc5b68dd3230bf9df388654b6ca2a2c533c84df05bd7",
+    "route_id": "collatz-escape",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：简单】设 T 是非负整数上的压缩 Collatz 映射，偶数 n 取 n/2，奇数 n 取 (3n+1)/2，零次迭代为恒等映射。任取非负整数 k、a 及有限整数集 A⊆[a,a+2^k)，假设 T^k 在 A 上单射。用 C(k,s) 表示二项式系数，令 S(k) 为 s 从 0 到 k 的各项 min{C(k,s),2·3^s} 之和。证明 |A|≤2S(k)，其中 a 不要求是 2^k 的倍数。",
+      "en": "[Difficulty: simple] Let T on nonnegative integers send even n to n/2 and odd n to (3n+1)/2, with T^0 the identity. For integers k,a≥0 and any finite integer set A⊆[a,a+2^k), assume T^k is injective on A. Let S(k) sum min{C(k,s),2·3^s} from s=0 through k, with C the binomial coefficient. Prove |A|≤2S(k) even when a is not a multiple of 2^k."
+    },
+    "proof_imports": [
+      "Conjectures.Collatz.EscapeBlock"
+    ]
+  },
+  "L-collatz-escape-sample": {
+    "module": "Conjectures.Collatz.EscapeSample",
+    "theorem": "Conjectures.Collatz.EscapeSample",
+    "sha256": "91f529fd831d4e152d7d779c0fdae48ec1983f2aa1566729aa81023909909e6b",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/EscapeSample.lean#L280",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/EscapeSample.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let S : ℕ → ℕ := fun k => ∑ s ∈ Finset.range (k + 1), min (k.choose s) (2 * 3 ^ s); ∀ x k a : ℕ, ∀ I : Finset ℕ, (∀ i ∈ I, a ≤ Tn i x ∧ Tn i x < a + 2 ^ k) → Set.InjOn (fun i => Tn (i + k) x) (↑I : Set ℕ) → I.card ≤ 2 * S k)",
+    "statement_sha256": "81f173f394256c348600a6540164d5a18fe6ab50be8a20540d849498e28edeca",
+    "route_id": "collatz-escape",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：中等】对任意非负整数 x、k、a，从 x₀=x 开始，每步把偶数 n 变为 n/2，奇数 n 变为 (3n+1)/2。取有限非负整数时刻集 I，时刻不必连续。假设每个 i∈I 都有 xᵢ∈[a,a+2^k)，且 I 中不同时刻对应的 x_(i+k) 两两不同。证明 |I|≤2S(k)，其中 S(k) 是 s 从 0 到 k 的各项 min{C(k,s),2·3^s} 之和，C 为二项式系数。",
+      "en": "[Difficulty: medium] For integers x,k,a≥0 start at x₀=x, sending even n to n/2 and odd n to (3n+1)/2. Take any finite set I of nonnegative integer times, possibly with gaps. Assume xᵢ∈[a,a+2^k) for every i∈I and the values x_(i+k) for i∈I are pairwise distinct. Prove |I|≤2S(k), where S(k) sums min{C(k,s),2·3^s} over s=0,…,k and C denotes the binomial coefficient."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-peak-small-power": {
+    "module": "Conjectures.Collatz.PeakSmallPower",
+    "theorem": "Conjectures.Collatz.PeakSmallPower",
+    "sha256": "0031e6ced92aef46d62e497f429f23bf80a67d75a6dc6f261c983e8a8f6f7fb2",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/PeakSmallPower.lean#L447",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/PeakSmallPower.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let O : ℕ → ℕ → Finset ℕ := fun t x => (Finset.range t).filter (fun i => Tn i x % 2 = 1); let W : ℕ → ℕ → ℕ := fun t x => (O t x).card; let C : ℕ → ℕ → Prop := fun x A => x ≥ 1 ∧ A > 0 ∧ Tn A x = x ∧ (∀ j : ℕ, 0 < j → j < A → Tn j x ≠ x); let M : ℕ → ℕ → ℕ := fun A x => (Finset.range A).sup (fun i => Tn i x); ∀ c : ℕ, ∃ B : ℕ, ∀ x A : ℕ, C x A → (M A x) ^ 19 ≤ c * (W A x) ^ 20 → W A x ≤ B)",
+    "statement_sha256": "dd73f7789b419cc521b4998e188e745f737432d942c3d19aa8896c46c2b7d48c",
+    "route_id": "collatz-peak",
+    "role": "endpoint",
+    "plain_statement": {
+      "zh": "【难度：困难】在正整数上，偶输入 y 下一步取 y/2，奇输入 y 下一步取 (3y+1)/2。对任意正整数起点 x₀，若它在 A 步后首次返回自身，令 K 为 0≤i<A 中 xᵢ 为奇数的下标数，M 为0≤i<A 范围内所有状态的最大值，包括偶数状态。证明对每个固定非负整数 c，存在只依赖 c 的非负整数 B，使所有满足 M¹⁹≤cK²⁰ 的这种周期都有 K≤B。",
+      "en": "[Difficulty: hard] On positive integers send even y to y/2 and odd y to (3y+1)/2. Suppose x₀ first returns to itself after A>0 steps. Let K count the odd xᵢ at 0≤i<A and M be the maximum of all A states, including even ones. Prove that for every fixed integer c≥0 some integer B≥0 depending only on c bounds K for every such cycle with M¹⁹≤cK²⁰."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-peak-harmonic": {
+    "module": "Conjectures.Collatz.PeakHarmonic",
+    "theorem": "Conjectures.Collatz.PeakHarmonic",
+    "sha256": "79c6075c1f08ec956e9b17f24146a6faf20ae810862f7d723ad83d1d8ab2242a",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/PeakHarmonic.lean#L154",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/PeakHarmonic.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let O : ℕ → ℕ → Finset ℕ := fun t x => (Finset.range t).filter (fun i => Tn i x % 2 = 1); let W : ℕ → ℕ → ℕ := fun t x => (O t x).card; let a : ℝ := Real.log 3 / Real.log 2; let D : ℕ → ℕ → ℝ := fun t x => (t : ℝ) - a * (W t x : ℝ); ∀ x A : ℕ, x ≥ 1 → A > 0 → Tn A x = x → let R := ∑ i ∈ O A x, 1 / (Nat.cast (Tn i x) : ℝ); 0 < D A x ∧ R / 4 ≤ D A x * Real.log 2 ∧ D A x * Real.log 2 ≤ R / 3)",
+    "statement_sha256": "6198d64db929aa10ea4b92576c3c36176a804df5788e05fc5754fa7cdb0fc0e5",
+    "route_id": "collatz-peak",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：中等】令 x₀ 为正整数，迭代偶数 y 取 y/2、奇数 y 取 (3y+1)/2 的快捷映射。任给正整数 A，假设 x_A=x₀。令 K 为 0≤i<A 中奇输入的次数，R 为这些奇输入 xᵢ 的倒数之和。置 Δ=A−K log₂3。证明 Δ>0 且 R/4≤Δ ln 2≤R/3，其中 ln 为自然对数。允许 A 不是最小返回时长，重复出现的奇输入逐次计入 K 和 R。",
+      "en": "[Difficulty: medium] From any positive integer x₀ iterate y↦y/2 on even inputs and y↦(3y+1)/2 on odd inputs. For any integer A>0 with x_A=x₀ let K count the odd inputs at 0≤i<A and let R sum their reciprocals. Set Δ=A−K log₂3. Prove Δ>0 and R/4≤Δ ln 2≤R/3, with ln the natural log. A need not be minimal. Count repeated inputs each time in both K and R."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-peak-low": {
+    "module": "Conjectures.Collatz.PeakLow",
+    "theorem": "Conjectures.Collatz.PeakLow",
+    "sha256": "5544a7d5a8448ac99d057cd77ca0013a4bb104d498d626b0cd93a794a15a85f9",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/PeakLow.lean#L154",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/PeakLow.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let O : ℕ → ℕ → Finset ℕ := fun t x => (Finset.range t).filter (fun i => Tn i x % 2 = 1); let W : ℕ → ℕ → ℕ := fun t x => (O t x).card; let a : ℝ := Real.log 3 / Real.log 2; let D : ℕ → ℕ → ℝ := fun t x => (t : ℝ) - a * (W t x : ℝ); let L : ℕ → ℕ → Finset ℕ := fun A x => (O A x).filter (fun i => (Nat.cast (Tn i x) : ℝ) * D A x ≤ (W A x : ℝ)); ∀ x A : ℕ, x ≥ 1 → A > 0 → Tn A x = x → (3 * Real.log 2 - 1) * D A x ≤ ∑ i ∈ L A x, 1 / (Nat.cast (Tn i x) : ℝ))",
+    "statement_sha256": "51fd0a7af5e804aece8b5e2356c4ba1366590b544f362d726a9265a4b7bd3c7b",
+    "route_id": "collatz-peak",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：中等】给定正整数 x₀，按偶数 y 变为 y/2、奇数 y 变为 (3y+1)/2 迭代。设 A>0 是任意整数返回时间，即 x_A=x₀。用 K 统计 0≤i<A 的奇输入次数，置 Δ=A−K log₂3。令 L 恰含所有满足 0≤i<A、xᵢ 为奇数且 xᵢΔ≤K 的下标 i。证明 1/xᵢ 在 i∈L 上的和至少为 (3 ln 2−1)Δ。等号边界的下标保留，重复出现分别计数。",
+      "en": "[Difficulty: medium] From x₀≥1 iterate y↦y/2 on even integers and y↦(3y+1)/2 on odd integers. Let A>0 be any return time, so x_A=x₀. Count odd inputs at 0≤i<A to obtain K and put Δ=A−K log₂3. Let L consist exactly of those indices where xᵢ is odd and xᵢΔ≤K. Prove the sum of 1/xᵢ over L is at least (3 ln 2−1)Δ. Include equality and count each occurrence."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-peak-ascent": {
+    "module": "Conjectures.Collatz.PeakAscent",
+    "theorem": "Conjectures.Collatz.PeakAscent",
+    "sha256": "6d346a5bd3b0ed479e3ecfb4b9b5a1aa38f2db613442e2e70bd1802d97c1f98e",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/PeakAscent.lean#L11",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/PeakAscent.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let O : ℕ → ℕ → Finset ℕ := fun t x => (Finset.range t).filter (fun i => Tn i x % 2 = 1); let W : ℕ → ℕ → ℕ := fun t x => (O t x).card; let a : ℝ := Real.log 3 / Real.log 2; let D : ℕ → ℕ → ℝ := fun t x => (t : ℝ) - a * (W t x : ℝ); let f : ℕ → ℝ → ℕ → ℝ := fun x d i => a * (W i x : ℝ) - (1 + d) * (i : ℝ); let S : ℕ → ℝ → ℕ → Finset ℕ := fun x d n => (Finset.range n).filter (fun i => ∀ j ∈ Finset.Icc i n, f x d i ≤ f x d j); ∀ x A n : ℕ, ∀ d : ℝ, x ≥ 1 → A > 0 → Tn A x = x → n ≤ A → 0 ≤ d → d < a - 1 → (∀ i ∈ S x d n, Tn i x % 2 = 1) ∧ (Real.log (Nat.cast (Tn n x) : ℝ) - Real.log (x : ℝ)) / Real.log 2 ≤ D A x + d * (n : ℝ) + (a - 1 - d) * ((S x d n).card : ℝ))",
+    "statement_sha256": "1044648c749cdf84fb746c0628661133975e22f9815500ada745acbca4f58726",
+    "route_id": "collatz-peak",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：困难】从正整数 x₀ 出发，偶数 y 变为 y/2，奇数 y 变为 (3y+1)/2。设 A>0 且 x_A=x₀，K 统计前 A 个输入中的奇数，α=log₂3，Δ=A−αK。任取整数 0≤n≤A 和实数 0≤d<α−1。对 0≤i<n 及每个整数 0≤l≤n−i，用 w 表示 [i,i+l) 内的奇输入数。令 S 恰含对所有这些 l 均有 αw−l≥dl 的 i。证明 S 中每个 i 的 xᵢ 都为奇数，且 log₂(xₙ/x₀)≤Δ+dn+(α−1−d)|S|。",
+      "en": "[Difficulty: hard] From integer x₀≥1 send even y to y/2 and odd y to (3y+1)/2. Let x_A=x₀ for A>0, K count odd inputs before A, α=log₂3 and Δ=A−αK. For integer 0≤n≤A and real 0≤d<α−1 let S consist of 0≤i<n with αw−l≥dl for every integer 0≤l≤n−i, where w counts odd inputs in [i,i+l). Prove xᵢ is odd for every i in S and log₂(xₙ/x₀)≤Δ+dn+(α−1−d)|S|."
+    },
+    "proof_imports": [
+      "Conjectures.Collatz.PeakSuffix",
+      "Conjectures.Collatz.PeakLog"
+    ]
+  },
+  "L-collatz-peak-witnesses": {
+    "module": "Conjectures.Collatz.PeakWitnesses",
+    "theorem": "Conjectures.Collatz.PeakWitnesses",
+    "sha256": "574a9d315c07a06efe28fcfc5349dfd817f3436461167c0dc04aad7da3ee159f",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/PeakWitnesses.lean#L135",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/PeakWitnesses.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let O : ℕ → ℕ → Finset ℕ := fun t x => (Finset.range t).filter (fun i => Tn i x % 2 = 1); let W : ℕ → ℕ → ℕ := fun t x => (O t x).card; let C : ℕ → ℕ → Prop := fun x A => x ≥ 1 ∧ A > 0 ∧ Tn A x = x ∧ (∀ j : ℕ, 0 < j → j < A → Tn j x ≠ x); let M : ℕ → ℕ → ℕ := fun A x => (Finset.range A).sup (fun i => Tn i x); let a : ℝ := Real.log 3 / Real.log 2; let D : ℕ → ℕ → ℝ := fun t x => (t : ℝ) - a * (W t x : ℝ); let L : ℕ → ℕ → Finset ℕ := fun A x => (O A x).filter (fun i => (Nat.cast (Tn i x) : ℝ) * D A x ≤ (W A x : ℝ)); let f : ℕ → ℝ → ℕ → ℝ := fun x d i => a * (W i x : ℝ) - (1 + d) * (i : ℝ); let S : ℕ → ℝ → ℕ → Finset ℕ := fun x d n => (Finset.range n).filter (fun i => ∀ j ∈ Finset.Icc i n, f x d i ≤ f x d j); let Q : ℕ → ℕ → ℕ → Prop := fun c x A => C x A ∧ (∀ i < A, x ≤ Tn i x) ∧ (W A x) ^ 2 ≤ c * x ∧ x ≤ c * (W A x) ^ 2 ∧ 1 ≤ (c : ℝ) * (W A x : ℝ) * D A x ∧ (W A x : ℝ) * D A x ≤ (c : ℝ) ∧ 2 ^ (W A x) ≤ (M A x) ^ 10; ∀ c : ℕ, 0 < c → ∃ B : ℕ, ∀ x A : ℕ, Q c x A → B < W A x → W A x ≤ 2 * c ^ 2 * (L A x).card ∧ ∃ n : ℕ, n < A ∧ Tn n x = M A x ∧ 105 * W A x ≤ 1000 * (S x (1/1000) n).card)",
+    "statement_sha256": "455ce3bbf01e91f833b06b67ab9fb3ecb57e7e07bc81fd21f138b8182cfe905f",
+    "route_id": "collatz-peak",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：困难】每步将偶数 y 变为 y/2，奇数 y 变为 (3y+1)/2。对每个正整数 c，证明存在非负整数 B，使任一从最低点 m 出发的正整数本原圈，按最小正周期 A 在 0≤i<A 取全状态最高点 M、奇输入次数 K，若 α=log₂3、Δ=A−αK，且 K>B、K²/c≤m≤cK²、1/c≤KΔ≤c、M¹⁰≥2ᴷ，则至少 K/(2c²) 个奇输入 xᵢ 有 xᵢΔ≤K。另存在 n<A 使 xₙ=M，且至少 0.105K 个 0≤i<n 对每个 i≤j≤n 都满足 αw≥1.001(j−i)，w 是 [i,j) 中奇输入次数。",
+      "en": "[Difficulty: hard] Map even y to y/2, odd y to (3y+1)/2. Fix integer c≥1. For positive integer cycles from minimum m with least period A, all-state peak M, odd count K, α=log₂3, Δ=A−αK, K²/c≤m≤cK², 1/c≤KΔ≤c and M¹⁰≥2ᴷ, prove for all large K depending on c that ≥K/(2c²) odd inputs satisfy xᵢΔ≤K and some xₙ=M, n<A, has ≥0.105K indices 0≤i<n with αw≥1.001(j−i) for all i≤j≤n, w counting odd inputs in [i,j)."
+    },
+    "proof_imports": [
+      "Conjectures.Collatz.PeakAscent",
+      "Conjectures.Collatz.PeakLow"
+    ]
+  },
+  "L-collatz-peak-to-f3": {
+    "module": "Conjectures.Collatz.PeakToF3",
+    "theorem": "Conjectures.Collatz.PeakToF3",
+    "sha256": "27f9f9f38770e91e786d7a64653534177df76d9b845a93f1094f7cae5f94eb62",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/PeakToF3.lean#L150",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/PeakToF3.lean",
+    "statement": "by\n  classical\n  exact ((let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let O : ℕ → ℕ → Finset ℕ := fun t x => (Finset.range t).filter (fun i => Tn i x % 2 = 1); let W : ℕ → ℕ → ℕ := fun t x => (O t x).card; let C : ℕ → ℕ → Prop := fun x A => x ≥ 1 ∧ A > 0 ∧ Tn A x = x ∧ (∀ j : ℕ, 0 < j → j < A → Tn j x ≠ x); let M : ℕ → ℕ → ℕ := fun A x => (Finset.range A).sup (fun i => Tn i x); ∃ P B : ℕ, ∀ x A : ℕ, C x A → B < W A x → M A x ≤ (W A x) ^ P) → (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let O : ℕ → ℕ → Finset ℕ := fun t x => (Finset.range t).filter (fun i => Tn i x % 2 = 1); let W : ℕ → ℕ → ℕ := fun t x => (O t x).card; let C : ℕ → ℕ → Prop := fun x A => x ≥ 1 ∧ A > 0 ∧ Tn A x = x ∧ (∀ j : ℕ, 0 < j → j < A → Tn j x ≠ x); let M : ℕ → ℕ → ℕ := fun A x => (Finset.range A).sup (fun i => Tn i x); ∀ P : ℕ, ∃ B : ℕ, ∀ x A : ℕ, C x A → M A x ≤ (W A x) ^ P → W A x ≤ B) → (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; ∃ M : ℕ, ∀ x k : ℕ, x ≥ 1 → k > 0 → Tn k x = x → x ≤ M))",
+    "statement_sha256": "17809cb8b0ecfe617b0c4f4b874573082c6423e42e079d84573a86bf0cf9e157",
+    "route_id": "collatz-peak",
+    "role": "conditional",
+    "plain_statement": {
+      "zh": "【难度：中等】正整数上把偶数 y 送到 y/2，奇数 y 送到 (3y+1)/2。对每个有正返回时间的起点，按最小正周期在含起点、不含重复终点的范围内取奇输入次数 K 与全部状态最大值 M。假设存在非负整数 P、B₀，使所有 K>B₀ 的圈都有 M≤Kᴾ。又假设每个非负整数 p 都有只依赖 p 的非负整数界 B(p)，使所有 M≤Kᵖ 的圈都有 K≤B(p)。推出存在非负整数 N，使每个有任意正返回时间的正整数都不超过 N。",
+      "en": "[Difficulty: medium] Map even y to y/2 and odd y to (3y+1)/2 on positive integers. In each least period count odd inputs K and take the maximum M of all states, omitting the repeated endpoint. Assume some integers P,B₀≥0 give M≤Kᴾ whenever K>B₀. Also assume every integer p≥0 has an integer bound B(p)≥0 on K for cycles with M≤Kᵖ. Prove a common integer bound on all positive points with any positive return time."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-return-word": {
+    "module": "Conjectures.Collatz.ReturnWord",
+    "theorem": "Conjectures.Collatz.ReturnWord",
+    "sha256": "487831b10c959c27074f0be45a19fc62e93405ee78a5d1961ee7a4f2b959faa9",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ReturnWord.lean#L115",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ReturnWord.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let I : ℕ → Finset ℕ := fun n => Finset.Ico (2 ^ n) (2 ^ (n + 1)); let W : ℕ → ℕ → Finset ℕ := fun n x => (Finset.range n).filter (fun i => Tn i x % 2 = 1); ∀ n : ℕ, ∀ s : Finset ℕ, s ⊆ Finset.range n → ∃! x : ℕ, x ∈ I n ∧ W n x = s)",
+    "statement_sha256": "b6c24375a36940a8fcb9b29380e4a9bc3a3c2822d7bba1902165fa919a4f4586",
+    "route_id": "collatz-return",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：简单】在非负整数上定义快捷映射 T(2u)=u，T(2u+1)=3u+2。令 Iₙ 为半开区间 [2ⁿ,2^(n+1)) 中的整数集。任取非负整数 n 和位置集合 {0,…,n−1} 的任意子集 s。证明 Iₙ 中恰有一个整数 x，使前 n 步中奇输入的位置集合恰为 s。具体地，第 0 步状态为 x，对每个满足 0≤i<n 的整数 i，Tⁱx 为奇数当且仅当 i 属于 s。允许 s 为空，n=0 时位置全集也为空。",
+      "en": "[Difficulty: simple] On nonnegative integers let T(2u)=u and T(2u+1)=3u+2. Let Iₙ be the integers in [2ⁿ,2^(n+1)). For every nonnegative integer n and any subset s of {0,…,n−1}, prove that exactly one x in Iₙ realizes s as its odd input positions. Starting at x at time 0, Tⁱx must be odd exactly when i belongs to s for each integer 0≤i<n. The empty subset is allowed and the position set is empty at n=0."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-return-layer": {
+    "module": "Conjectures.Collatz.ReturnLayer",
+    "theorem": "Conjectures.Collatz.ReturnLayer",
+    "sha256": "3e706b6b626bac4b6dc36405a6748a5d8d3b6c3576dc79c1b361aa733747006b",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ReturnLayer.lean#L115",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ReturnLayer.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let I : ℕ → Finset ℕ := fun n => Finset.Ico (2 ^ n) (2 ^ (n + 1)); let W : ℕ → ℕ → Finset ℕ := fun n x => (Finset.range n).filter (fun i => Tn i x % 2 = 1); let K : ℕ → ℕ → ℕ := fun n x => (W n x).card; ∀ n k : ℕ, ((I n).filter (fun x => K n x = k)).card = Nat.choose n k)",
+    "statement_sha256": "ac057620b0551be656a867523e094309cb71397f0dba477c805618fbb2714d39",
+    "route_id": "collatz-return",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：简单】在非负整数上定义快捷映射 T(2u)=u，T(2u+1)=3u+2。令 Iₙ 为半开区间 [2ⁿ,2^(n+1)) 中的整数集。任给非负整数 n,k，从第 0 步的整数 x 开始，统计所有使 Tⁱx 为奇数的位置 0≤i<n。证明 Iₙ 中恰有 k 个这样的位置的起点数等于二项式系数 C(n,k)，即从 n 个位置中选出 k 个的方式数。这里没有指定各个奇位置，也没有限制第 n 步的末点或回返。k>n 时采用 C(n,k)=0。",
+      "en": "[Difficulty: simple] On nonnegative integers let T(2u)=u and T(2u+1)=3u+2. Let Iₙ be the integers in [2ⁿ,2^(n+1)). For any nonnegative integers n,k, prove that exactly C(n,k) starts x in Iₙ have k positions 0≤i<n where Tⁱx is odd. Here C(n,k) counts k-element subsets of n positions and is zero if k>n. There are no prescribed positions, endpoint or return conditions."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-return-endpoint": {
+    "module": "Conjectures.Collatz.ReturnEndpoint",
+    "theorem": "Conjectures.Collatz.ReturnEndpoint",
+    "sha256": "f5f1a7075fd090af5554c7487196b547b66096bb16124b112879e6417c2913a1",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ReturnEndpoint.lean#L239",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ReturnEndpoint.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let I : ℕ → Finset ℕ := fun n => Finset.Ico (2 ^ n) (2 ^ (n + 1)); let W : ℕ → ℕ → Finset ℕ := fun n x => (Finset.range n).filter (fun i => Tn i x % 2 = 1); ∀ n k y : ℕ, ∀ s : Finset ℕ, s ⊆ Finset.range n → s.card = k → 0 < k → 3 ^ k < y → y < 2 * 3 ^ k → ((∃ x : ℕ, x ∈ I n ∧ W n x = s ∧ (Tn n x : ℕ) = y) ↔ Nat.ModEq (3 ^ k) (2 ^ n * y) (s.sum (fun i => 3 ^ (s.filter (fun t => i < t)).card * 2 ^ i))))",
+    "statement_sha256": "e8649db78c801e6796cccf801323ee986c78a411da4ecd41d339e1083953b38c",
+    "route_id": "collatz-return",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：困难】在非负整数上定义快捷映射 T(2u)=u，T(2u+1)=3u+2。给定非负整数 n,k,y 及整数位置 0≤t₁<⋯<tₖ<n，要求 k≥1 和 3ᵏ<y<2·3ᵏ。证明下列两件事等价。一是在 [2ⁿ,2^(n+1)) 中存在整数 x 满足 Tⁿx=y，且使 Tᵗx 为奇数的全部位置 0≤t<n 恰为这些 tᵢ。二是同余式 2ⁿy ≡ ∑ᵢ₌₁ᵏ 3^(k−i)·2^tᵢ (mod 3ᵏ) 成立。未额外假设 y 与 3 互素。",
+      "en": "[Difficulty: hard] On nonnegative integers let T(2u)=u and T(2u+1)=3u+2. Take nonnegative integers n,k,y with k≥1 and 3ᵏ<y<2·3ᵏ, and integer positions 0≤t₁<⋯<tₖ<n. Prove that some integer x in [2ⁿ,2^(n+1)) has Tⁿx=y and exactly these positions t with Tᵗx odd among 0≤t<n iff 2ⁿy ≡ ∑ᵢ₌₁ᵏ 3^(k−i)·2^tᵢ (mod 3ᵏ). There is no coprimality assumption on y."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-return-error": {
+    "module": "Conjectures.Collatz.ReturnError",
+    "theorem": "Conjectures.Collatz.ReturnError",
+    "sha256": "d819ba80622e0e5d62991a4bd0b2a25ff60e86eb3d3df459c56c43be009822dd",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ReturnError.lean#L974",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ReturnError.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let I : ℕ → Finset ℕ := fun n => Finset.Ico (2 ^ n) (2 ^ (n + 1)); let N : ℕ → ℕ → ℕ := fun n y : ℕ => ((I n).filter (fun x : ℕ => (Tn n x : ℕ) = y)).card; let q : ℕ → ℕ := fun k => 2 * 3 ^ (k - 1); ∀ n k y : ℕ, 0 < k → 3 ^ k < y → y < 2 * 3 ^ k → y % 3 ≠ 0 → q k * N n y ≤ Nat.choose n k + q k * Nat.choose n (k - 1) ∧ Nat.choose n k ≤ q k * N n y + q k * Nat.choose n (k - 1))",
+    "statement_sha256": "116531692603ae30d55fa64e1c0f3c5d52885b9f0aec4edffbfb04c1ddcf2835",
+    "route_id": "collatz-return",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：困难】在非负整数上定义快捷映射 T(2u)=u，T(2u+1)=3u+2。记 Nₙ(y) 为半开区间 [2ⁿ,2^(n+1)) 内满足 Tⁿx=y 的整数 x 的个数。任取非负整数 n,k,y，其中 k≥1，3ᵏ<y<2·3ᵏ，且 3 不整除 y。令 qₖ=2·3^(k−1)，C(n,l) 表示二项式系数，l>n 时为 0。证明双侧误差界 |qₖNₙ(y)−C(n,k)|≤qₖC(n,k−1)。该估计针对每一个这样的 y，允许 n<k，没有回返要求。",
+      "en": "[Difficulty: hard] On nonnegative integers let T(2u)=u and T(2u+1)=3u+2. Let Nₙ(y) count integers x in [2ⁿ,2^(n+1)) with Tⁿx=y. Take any nonnegative integers n,k,y with k≥1, 3ᵏ<y<2·3ᵏ and 3 not dividing y. Set qₖ=2·3^(k−1) and let C(n,l) be the binomial coefficient, zero for l>n. Prove |qₖNₙ(y)−C(n,k)|≤qₖC(n,k−1) for each such y, even when n<k. No return is required."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-return-fixed": {
+    "module": "Conjectures.Collatz.ReturnFixed",
+    "theorem": "Conjectures.Collatz.ReturnFixed",
+    "sha256": "03d8e86b8420e16d9c5ed9a4d22e732cc673fe2995ae15795edb1a1157c32837",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ReturnFixed.lean#L1035",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ReturnFixed.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let I : ℕ → Finset ℕ := fun n => Finset.Ico (2 ^ n) (2 ^ (n + 1)); let N : ℕ → ℕ → ℕ := fun n y : ℕ => ((I n).filter (fun x : ℕ => (Tn n x : ℕ) = y)).card; let q : ℕ → ℕ := fun k => 2 * 3 ^ (k - 1); ∀ k y : ℕ, 0 < k → 3 ^ k < y → y < 2 * 3 ^ k → y % 3 ≠ 0 → Filter.Tendsto (fun n : ℕ => (N n y : ℝ) / (n : ℝ) ^ k) Filter.atTop (nhds ((1 : ℝ) / ((q k : ℝ) * (Nat.factorial k : ℝ)))))",
+    "statement_sha256": "560c873d0266908287e1f61ea59371d65ac0bff469e2540145e1dd4808c538e5",
+    "route_id": "collatz-return",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：中等】在非负整数上定义快捷映射 T(2u)=u，T(2u+1)=3u+2。记 Nₙ(y) 为半开区间 [2ⁿ,2^(n+1)) 内满足 Tⁿx=y 的整数 x 的个数。固定正整数 k 和整数 y，满足 3ᵏ<y<2·3ᵏ 且 3 不整除 y。证明当非负整数 n 趋于无穷时，实数比值 Nₙ(y)/nᵏ 收敛到 1/(2·3^(k−1)·k!)。这里 k! 为阶乘。极限对每一对固定的 k,y 分别成立，不对 y 是否周期或能否进入某个圈作任何假设。",
+      "en": "[Difficulty: medium] On nonnegative integers let T(2u)=u and T(2u+1)=3u+2. Let Nₙ(y) count integers x in [2ⁿ,2^(n+1)) with Tⁿx=y. Fix a positive integer k and an integer y satisfying 3ᵏ<y<2·3ᵏ with 3 not dividing y. Prove that Nₙ(y)/nᵏ converges in the reals to 1/(2·3^(k−1)·k!) as n tends to infinity through nonnegative integers. k! denotes factorial. This holds for each fixed k,y without cycle or entry assumptions."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-return-finite": {
+    "module": "Conjectures.Collatz.ReturnFinite",
+    "theorem": "Conjectures.Collatz.ReturnFinite",
+    "sha256": "a0ce720a605042e289b3ec7e2c1fa095b86fd154720b0beca0cbdc044080ba25",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ReturnFinite.lean#L159",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ReturnFinite.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let P : ℕ → ℕ → Bool := fun r y : ℕ => decide (0 < y ∧ 0 < ((Finset.Icc 1 r).filter (fun a : ℕ => (Tn a y : ℕ) = y)).card); let Y : ℕ → ℕ → Bool := fun r y : ℕ => P r (Tn 2 y) && !(P r (T y)); let I : ℕ → Finset ℕ := fun n => Finset.Ico (2 ^ n) (2 ^ (n + 1)); let A : ℕ → ℕ → ℕ := fun n r : ℕ => ((I n).filter (fun x => Y r (Tn n x) = true)).card; ∀ M : ℕ, 2 < M → (∃ p : ℕ, 0 < p ∧ Tn p M = M) → (∀ x k : ℕ, x ≥ 1 → k > 0 → Tn k x = x → x ≤ M) → let d := Nat.log 3 (4 * M); ∃ c : ℝ, 0 < c ∧ Filter.Tendsto (fun j : ℕ => (A j j : ℝ) / (j : ℝ) ^ d) Filter.atTop (nhds c) ∧ Filter.Tendsto (fun j : ℕ => (A (2 * j) j : ℝ) / ((2 : ℝ) * j) ^ d) Filter.atTop (nhds c))",
+    "statement_sha256": "8a53276a5b4724a423d4fa0471388584ce0b86843c8f4d4a86c3c0432b91fcd5",
+    "route_id": "collatz-return",
+    "role": "conditional",
+    "plain_statement": {
+      "zh": "【难度：困难】在非负整数上定义快捷映射 T(2u)=u，T(2u+1)=3u+2。对非负整数 n,r，令 Pᵣ 为能在 1 至 r 步内回到自身的正整数集合。A(n,r) 计数区间 [2ⁿ,2^(n+1)) 内使 T^(n+2)x 属于 Pᵣ 而 T^(n+1)x 不属于 Pᵣ 的整数 x。设全体正周期点有最大元 M>2，记 d=⌊log₃(4M)⌋。证明存在实数 c>0，随非负整数 j 趋于无穷，A(j,j)/jᵈ 和 A(2j,j)/(2j)ᵈ 都收敛到 c。两个计数用同一上限 j。",
+      "en": "[Difficulty: hard] On nonnegative integers let T(2u)=u and T(2u+1)=3u+2. For integers n,r≥0, Pᵣ consists of y>0 returning in 1 to r steps. A(n,r) counts integers x in [2ⁿ,2^(n+1)) with T^(n+2)x in Pᵣ and T^(n+1)x outside Pᵣ. Assume the largest positive periodic point is M>2. For d=⌊log₃(4M)⌋ prove that A(j,j)/jᵈ and A(2j,j)/(2j)ᵈ tend to the same real c>0 as j→∞ through nonnegative integers. Both caps are j."
+    },
+    "proof_imports": [
+      "Conjectures.Collatz.ReturnBand",
+      "Conjectures.Collatz.ReturnFixed",
+      "Conjectures.Collatz.ReturnLimited",
+      "Conjectures.Collatz.ReturnPeak"
+    ]
+  },
+  "L-collatz-return-infinite": {
+    "module": "Conjectures.Collatz.ReturnInfinite",
+    "theorem": "Conjectures.Collatz.ReturnInfinite",
+    "sha256": "14919ff58343c12d700853d67fceb41f8e6f3f04779d8a0d8908a49d88c40e36",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ReturnInfinite.lean#L1409",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ReturnInfinite.lean",
+    "statement": "by\n  classical\n  exact ((¬ (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; ∃ M : ℕ, ∀ x k : ℕ, x ≥ 1 → k > 0 → Tn k x = x → x ≤ M)) → (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let P : ℕ → ℕ → Bool := fun r y : ℕ => decide (0 < y ∧ 0 < ((Finset.Icc 1 r).filter (fun a : ℕ => (Tn a y : ℕ) = y)).card); let Y : ℕ → ℕ → Bool := fun r y : ℕ => P r (Tn 2 y) && !(P r (T y)); let I : ℕ → Finset ℕ := fun n => Finset.Ico (2 ^ n) (2 ^ (n + 1)); let A : ℕ → ℕ → ℕ := fun n r : ℕ => ((I n).filter (fun x => Y r (Tn n x) = true)).card; ∀ C d : ℕ, ∃ L : ℕ, ∀ j : ℕ, L ≤ j → C * (j + 1) ^ d < A j j))",
+    "statement_sha256": "2769cf9303cdc2d5a90fabd50deb742c1578f72baf0a2e494d038b2b38da12ce",
+    "route_id": "collatz-return",
+    "role": "conditional",
+    "plain_statement": {
+      "zh": "【难度：中等】在非负整数上定义快捷映射 T(2u)=u，T(2u+1)=3u+2。对非负整数 n,r，令 Pᵣ 为能在 1 至 r 步内回到自身的正整数集合。A(n,r) 计数区间 [2ⁿ,2^(n+1)) 内使 T^(n+2)x 属于 Pᵣ 而 T^(n+1)x 不属于 Pᵣ 的整数 x。假设正周期点无界。证明对每一对非负整数 C,d，存在非负整数 L，使每一个整数 j≥L 都满足 A(j,j)>C(j+1)ᵈ。L 可以依赖 C 和 d，取 C=0 仍要求严格不等式。",
+      "en": "[Difficulty: medium] On nonnegative integers let T(2u)=u and T(2u+1)=3u+2. For integers n,r≥0, Pᵣ consists of y>0 returning in 1 to r steps. A(n,r) counts integers x in [2ⁿ,2^(n+1)) with T^(n+2)x in Pᵣ and T^(n+1)x outside Pᵣ. Assume positive periodic points are unbounded. Show that for every pair of nonnegative integers C,d some nonnegative integer L satisfies A(j,j)>C(j+1)ᵈ for all integers j≥L. This includes C=0."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-return-double": {
+    "module": "Conjectures.Collatz.ReturnDouble",
+    "theorem": "Conjectures.Collatz.ReturnDouble",
+    "sha256": "1726b8e1ee052c1ccb19b9ad71fc10dd063ea29bede78207260bf716eb957c3b",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ReturnDouble.lean#L272",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ReturnDouble.lean",
+    "statement": "by\n  classical\n  exact (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let I : ℕ → Finset ℕ := fun n => Finset.Ico (2 ^ n) (2 ^ (n + 1)); let N : ℕ → ℕ → ℕ := fun n y : ℕ => ((I n).filter (fun x : ℕ => (Tn n x : ℕ) = y)).card; let q : ℕ → ℕ := fun k => 2 * 3 ^ (k - 1); ∀ j D k y : ℕ, 0 < D → D ≤ k → 3 ^ k < y → y < 2 * 3 ^ k → y % 3 ≠ 0 → let m := j / (q D); (2 * m + D) ^ D * N j y ≤ (m + D) ^ D * N (2 * j) y)",
+    "statement_sha256": "8a3cba6fb71bbb718221ca0da5fbefecc14dc0b2ff121dd5126192055129337c",
+    "route_id": "collatz-return",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：困难】在非负整数上定义快捷映射 T(2u)=u，T(2u+1)=3u+2。记 Nₙ(y) 为半开区间 [2ⁿ,2^(n+1)) 内满足 Tⁿx=y 的整数 x 的个数。给定非负整数 j,D,k,y，满足 1≤D≤k，3ᵏ<y<2·3ᵏ 且 3 不整除 y。令 m=⌊j/(2·3^(D−1))⌋。证明 (2m+D)ᴰ·Nⱼ(y)≤(m+D)ᴰ·N₂ⱼ(y)。两侧使用同一末点 y，起点区间和迭代步数分别按 j 与 2j 选取，允许 k>j 或 m=0。",
+      "en": "[Difficulty: hard] On nonnegative integers let T(2u)=u and T(2u+1)=3u+2. Let Nₙ(y) count integers x in [2ⁿ,2^(n+1)) with Tⁿx=y. For nonnegative integers j,D,k,y with 1≤D≤k, 3ᵏ<y<2·3ᵏ and 3 not dividing y, put m=⌊j/(2·3^(D−1))⌋. Prove (2m+D)ᴰ·Nⱼ(y)≤(m+D)ᴰ·N₂ⱼ(y). Keep y fixed while changing both the starting interval and the step count from index j to 2j. Include k>j or m=0."
+    },
+    "proof_imports": [
+      "Conjectures.Collatz.ReturnBox",
+      "Conjectures.Collatz.ReturnEndpoint",
+      "Conjectures.Collatz.ReturnWord",
+      "Conjectures.Collatz.ReturnBand",
+      "Conjectures.Collatz.ReturnUnits"
+    ]
+  },
+  "L-collatz-return-vanish": {
+    "module": "Conjectures.Collatz.ReturnVanish",
+    "theorem": "Conjectures.Collatz.ReturnVanish",
+    "sha256": "20d5a917ae6d6c3be37a9b703f92f1b940a11d54e293c25ab63142a93f2c43ed",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ReturnVanish.lean#L23",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ReturnVanish.lean",
+    "statement": "by\n  classical\n  exact ((¬ (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; ∃ M : ℕ, ∀ x k : ℕ, x ≥ 1 → k > 0 → Tn k x = x → x ≤ M)) → (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let P : ℕ → ℕ → Bool := fun r y : ℕ => decide (0 < y ∧ 0 < ((Finset.Icc 1 r).filter (fun a : ℕ => (Tn a y : ℕ) = y)).card); let Y : ℕ → ℕ → Bool := fun r y : ℕ => P r (Tn 2 y) && !(P r (T y)); let I : ℕ → Finset ℕ := fun n => Finset.Ico (2 ^ n) (2 ^ (n + 1)); let A : ℕ → ℕ → ℕ := fun n r : ℕ => ((I n).filter (fun x => Y r (Tn n x) = true)).card; ∀ b : ℕ, ∃ L : ℕ, ∀ j : ℕ, L ≤ j → b * A j j < 1 + A (2 * j) j))",
+    "statement_sha256": "e96a959542e12b05f0945aeabe78e75617dde8d3e7e7cb12814731b51219d359",
+    "route_id": "collatz-return",
+    "role": "conditional",
+    "plain_statement": {
+      "zh": "【难度：困难】在非负整数上定义快捷映射 T(2u)=u，T(2u+1)=3u+2。对非负整数 n,r，令 Pᵣ 为能在 1 至 r 步内回到自身的正整数集合。A(n,r) 计数区间 [2ⁿ,2^(n+1)) 内使 T^(n+2)x 属于 Pᵣ 而 T^(n+1)x 不属于 Pᵣ 的整数 x。假设正周期点无界。证明对每个非负整数 b，存在非负整数 L，使所有整数 j≥L 都有 b·A(j,j)<1+A(2j,j)。两张表的回返上限均为 j，只有起点区间和测试时刻随尺度改变。",
+      "en": "[Difficulty: hard] On nonnegative integers let T(2u)=u and T(2u+1)=3u+2. For integers n,r≥0, Pᵣ consists of y>0 returning in 1 to r steps. A(n,r) counts integers x in [2ⁿ,2^(n+1)) with T^(n+2)x in Pᵣ and T^(n+1)x outside Pᵣ. Assume positive periodic points are unbounded. Show for each nonnegative integer b that some nonnegative integer L gives b·A(j,j)<1+A(2j,j) for every j≥L. Both caps are j."
+    },
+    "proof_imports": [
+      "Conjectures.Collatz.ReturnDouble",
+      "Conjectures.Collatz.ReturnLayer",
+      "Conjectures.Collatz.ReturnInfinite",
+      "Conjectures.Collatz.ReturnBand"
+    ]
+  },
+  "L-collatz-return-polynomial": {
+    "module": "Conjectures.Collatz.ReturnPolynomial",
+    "theorem": "Conjectures.Collatz.ReturnPolynomial",
+    "sha256": "4e7310da1fd3ab31ca52b3ced81ad77df2fc26bd99ec73e6b3e89a4ec0cf57fd",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ReturnPolynomial.lean#L1425",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ReturnPolynomial.lean",
+    "statement": "by\n  classical\n  exact ((let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; ∃ M : ℕ, ∀ x k : ℕ, x ≥ 1 → k > 0 → Tn k x = x → x ≤ M) ↔ (let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let P : ℕ → ℕ → Bool := fun r y : ℕ => decide (0 < y ∧ 0 < ((Finset.Icc 1 r).filter (fun a : ℕ => (Tn a y : ℕ) = y)).card); let Y : ℕ → ℕ → Bool := fun r y : ℕ => P r (Tn 2 y) && !(P r (T y)); let I : ℕ → Finset ℕ := fun n => Finset.Ico (2 ^ n) (2 ^ (n + 1)); let A : ℕ → ℕ → ℕ := fun n r : ℕ => ((I n).filter (fun x => Y r (Tn n x) = true)).card; ∃ C d : ℕ, ∀ j : ℕ, A j j ≤ C * (j + 1) ^ d))",
+    "statement_sha256": "7a8bc49eaea391b89ea8b77d7f79c25168d8ba9c7dacb200b6e1719b049939f3",
+    "route_id": "collatz-return",
+    "role": "endpoint",
+    "plain_statement": {
+      "zh": "【难度：中等】在非负整数上定义快捷映射 T(2u)=u，T(2u+1)=3u+2。对非负整数 n,r，令 Pᵣ 为能在 1 至 r 步内回到自身的正整数集合。A(n,r) 计数区间 [2ⁿ,2^(n+1)) 内使 T^(n+2)x 属于 Pᵣ 而 T^(n+1)x 不属于 Pᵣ 的整数 x。证明两个命题等价。其一为 F₃，即存在非负整数 M，使每个在某个正步数后回到自身的正整数都不超过 M。其二为存在固定的非负整数 C,d，使每个非负整数 j 都满足 A(j,j)≤C(j+1)ᵈ。",
+      "en": "[Difficulty: medium] On nonnegative integers let T(2u)=u and T(2u+1)=3u+2. For integers n,r≥0, Pᵣ consists of y>0 returning in 1 to r steps. A(n,r) counts integers x in [2ⁿ,2^(n+1)) with T^(n+2)x in Pᵣ and T^(n+1)x outside Pᵣ. Prove F₃, boundedness of all positive integers periodic under T, is equivalent to the existence of fixed nonnegative integers C,d with A(j,j)≤C(j+1)ᵈ for every nonnegative integer j."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-arc-zero-cost": {
+    "module": "Conjectures.Collatz.ArcZeroCost",
+    "theorem": "Conjectures.Collatz.ArcZeroCost",
+    "sha256": "20a625bcf7df8de8281c009e3b3439a116f7db4b19202e3d61de97be56de6733",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ArcZeroCost.lean#L41",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ArcZeroCost.lean",
+    "statement": "by\n  classical\n  exact (let seg : ℕ → (ℕ → ℕ) → (ℕ → ℕ) → Prop := fun n x a =>\n      (∀ i : ℕ, i ≤ n → x i % 2 = 1) ∧\n      (∀ i : ℕ, i < n → 0 < a i ∧ 2 ^ a i * x (i + 1) = 3 * x i + 1);\n    let arc : ℕ → (ℕ → ℕ) → (ℕ → ℕ) → Prop := fun K x a =>\n      0 < K ∧ seg (K - 1) x a ∧ Set.InjOn x (Set.Iio K);\n    let E : ℕ → (ℕ → ℕ) → ℕ := fun K a => ∑ i ∈ Finset.range (K - 1), (a i - 2);\n    ∀ (K : ℕ) (x a : ℕ → ℕ), arc K x a →\n      (E K a = 0 ↔ (∀ i : ℕ, i < K - 1 → x i % 8 ≠ 5)))",
+    "statement_sha256": "6d4d8ad35b3148ec2858d7e78293a8fa5934e8d79f1f873cbd0f3727d0a4eb7d",
+    "route_id": "collatz-arc",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：简单】设 K≥1，x₀ 到 x_{K−1} 是互异正奇数。每个 0≤i<K−1 处都有正整数 aᵢ 满足 2^(aᵢ)x_{i+1}=3xᵢ+1。令 E 为这 K−1 条边上 max(aᵢ−2,0) 的和。证明 E=0 当且仅当每个出发点 xᵢ 除以 8 的余数都不等于 5。检查范围到 i=K−2 为止，末点没有出边，K=1 时按空和与空条件解释。",
+      "en": "[Difficulty: simple] Let K≥1 and take distinct positive odd sites x₀ through x_{K−1}. For each 0≤i<K−1 a positive integer aᵢ satisfies 2^(aᵢ)x_{i+1}=3xᵢ+1. Let E sum max(aᵢ−2,0) over those K−1 edges. Show E=0 iff every departure xᵢ avoids 5 modulo 8. The final site has no outgoing edge. For K=1 the sum is empty and there are no departures to test."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-arc-shell": {
+    "module": "Conjectures.Collatz.ArcShell",
+    "theorem": "Conjectures.Collatz.ArcShell",
+    "sha256": "c44a0872977440b282c0013910c56df56ac71f56ebd7ab235f8dfab321f53e7a",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ArcShell.lean#L33",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ArcShell.lean",
+    "statement": "by\n  classical\n  exact (let seg : ℕ → (ℕ → ℕ) → (ℕ → ℕ) → Prop := fun n x a =>\n      (∀ i : ℕ, i ≤ n → x i % 2 = 1) ∧\n      (∀ i : ℕ, i < n → 0 < a i ∧ 2 ^ a i * x (i + 1) = 3 * x i + 1);\n    let arc : ℕ → (ℕ → ℕ) → (ℕ → ℕ) → Prop := fun K x a =>\n      0 < K ∧ seg (K - 1) x a ∧ Set.InjOn x (Set.Iio K);\n    ∀ (K : ℕ) (x a : ℕ → ℕ), arc K x a →\n      (∀ i : ℕ, i < K - 1 → a i ≤ 2) →\n      let B : ℕ → ℕ := fun m => ((Finset.range K).filter fun i => x i < 2 * 3 ^ m).card;\n      ∀ n : ℕ, 0 < n →\n        let N := (Finset.univ.filter fun w : Fin n → Fin 2 =>\n          (3 : ℕ) ^ (n - 1) < 2 ^ (n + ∑ i : Fin n, (w i).val)).card;\n        B n ≤ B (n - 1) + N + n)",
+    "statement_sha256": "f1aee784e567aaf4e9cfd4d7b4997e5d91766dc15d1dfcecec4336f5f0976734",
+    "route_id": "collatz-arc",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：困难】取 K≥1 个互异正奇数 x₀,…,x_{K−1}，对 0≤i<K−1 满足 2^(aᵢ)x_{i+1}=3xᵢ+1，且 aᵢ∈{1,2}。对 m≥0，令 Bₘ 数出 i<K 中满足 xᵢ<2·3ᵐ 的下标。对 n≥1，令 Nₙ 数出全部满足 2^(n+∑wᵢ)>3^(n−1) 的长 n 的 0、1 字 w，包括弧上未出现的字。证明每个 n 都有 Bₙ≤B_{n−1}+Nₙ+n。",
+      "en": "[Difficulty: hard] Take K≥1 distinct positive odd x₀,…,x_{K−1} with 2^(aᵢ)x_{i+1}=3xᵢ+1 and aᵢ∈{1,2} for i<K−1. Let Bₘ count indices i<K with xᵢ<2·3ᵐ for m≥0. For n≥1 let Nₙ count all length-n bit words w satisfying 2^(n+∑wᵢ)>3^(n−1), including absent words. Prove Bₙ≤B_{n−1}+Nₙ+n for every n≥1."
+    },
+    "proof_imports": [
+      "Conjectures.Collatz.ArcAncestor",
+      "Conjectures.Collatz.ArcEndpoint"
+    ]
+  },
+  "L-collatz-arc-rare-cost": {
+    "module": "Conjectures.Collatz.ArcRareCost",
+    "theorem": "Conjectures.Collatz.ArcRareCost",
+    "sha256": "347e4e3048857cf738aa446575e799ead8f826e69c50d585639e8149071d164b",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ArcRareCost.lean#L5",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ArcRareCost.lean",
+    "statement": "by\n  classical\n  exact (let seg : ℕ → (ℕ → ℕ) → (ℕ → ℕ) → Prop := fun n x a =>\n      (∀ i : ℕ, i ≤ n → x i % 2 = 1) ∧\n      (∀ i : ℕ, i < n → 0 < a i ∧ 2 ^ a i * x (i + 1) = 3 * x i + 1);\n    let arc : ℕ → (ℕ → ℕ) → (ℕ → ℕ) → Prop := fun K x a =>\n      0 < K ∧ seg (K - 1) x a ∧ Set.InjOn x (Set.Iio K);\n    let E : ℕ → (ℕ → ℕ) → ℕ := fun K a => ∑ i ∈ Finset.range (K - 1), (a i - 2);\n    let b : ℕ → (ℕ → ℕ) → ℕ := fun K a =>\n      ((Finset.range (K - 1)).filter fun i => 3 ≤ a i).card;\n    ∀ (K : ℕ) (x a : ℕ → ℕ) (m M : ℕ), arc K x a →\n      0 < m → (∀ i : ℕ, i < K → m ≤ x i ∧ x i ≤ M) →\n      M ^ 200 ≤ m ^ 200 * K ^ 7 → K ^ (25 * b K a) ≤ 2 ^ (14 * K) →\n      50 * E K a < K)",
+    "statement_sha256": "14ce1408acabc73de69e0a5a29350ee5e6b25662fb917526b749a72410eeeeae",
+    "route_id": "collatz-arc",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：中等】设 K≥1 个互异正奇数 x₀,…,x_{K−1} 都在正整数区间 [m,M] 中，且 i<K−1 时有正整数 aᵢ 满足 2^(aᵢ)x_{i+1}=3xᵢ+1。用 b 计这些边中 aᵢ≥3 的条数，E 计 max(aᵢ−2,0) 的总和。若 M^200≤m^200 K^7 且 K^(25b)≤2^(14K)，证明 50E<K。m 和 M 无须是实际极值。",
+      "en": "[Difficulty: medium] Let K≥1 distinct positive odd x₀,…,x_{K−1} lie in a positive integer interval [m,M], whose endpoints need not be attained. For i<K−1 let 2^(aᵢ)x_{i+1}=3xᵢ+1 with positive integer aᵢ. Let b count aᵢ≥3 and E sum max(aᵢ−2,0) over these edges. If M^200≤m^200 K^7 and K^(25b)≤2^(14K), prove 50E<K."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-arc-square-frequency": {
+    "module": "Conjectures.Collatz.ArcSquareFrequency",
+    "theorem": "Conjectures.Collatz.ArcSquareFrequency",
+    "sha256": "072bf9a7b7ff47925dbb9ce8eea133fa3a4ca355de63b07ae8d0d3113b6756ad",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ArcSquareFrequency.lean#L3",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ArcSquareFrequency.lean",
+    "statement": "by\n  classical\n  exact (let seg : ℕ → (ℕ → ℕ) → (ℕ → ℕ) → Prop := fun n x a =>\n      (∀ i : ℕ, i ≤ n → x i % 2 = 1) ∧\n      (∀ i : ℕ, i < n → 0 < a i ∧ 2 ^ a i * x (i + 1) = 3 * x i + 1);\n    let arc : ℕ → (ℕ → ℕ) → (ℕ → ℕ) → Prop := fun K x a =>\n      0 < K ∧ seg (K - 1) x a ∧ Set.InjOn x (Set.Iio K);\n    let E : ℕ → (ℕ → ℕ) → ℕ := fun K a => ∑ i ∈ Finset.range (K - 1), (a i - 2);\n    let b : ℕ → (ℕ → ℕ) → ℕ := fun K a =>\n      ((Finset.range (K - 1)).filter fun i => 3 ≤ a i).card;\n    let M : ℕ → (ℕ → ℕ) → ℕ := fun K x => (Finset.range K).sup x;\n    ∀ (K : ℕ) (x a : ℕ → ℕ) (m : ℕ) (C : ℝ),\n      1 < K → arc K x a → 0 < m → (∀ i : ℕ, i < K → m ≤ x i) →\n      M K x ≤ K ^ 2 → (M K x) ^ 200 ≤ m ^ 200 * K ^ 7 →\n      0 < C → C < ((32 : ℝ) / 10000) * (K : ℝ) ^ ((57 : ℝ) / 200000) →\n      (50 * E K a < K →\n        (K : ℝ) - 89 / 100 * (Real.log (M K x : ℝ) / Real.log 2) * b K a ≤\n        C * (M K x : ℝ) ^ ((49284 : ℝ) / 100000) *\n          ((M K x : ℝ) / m) ^ ((401 : ℝ) / 1000)) →\n      2 ^ (14 * K) < K ^ (25 * b K a))",
+    "statement_sha256": "1b265cb59a64927a1fd369180ca441e296cc555dba9033369ee1f4d6c503ee4e",
+    "route_id": "collatz-arc",
+    "role": "conditional",
+    "plain_statement": {
+      "zh": "【难度：困难】取 K>1 个互异正奇点 x₀,…,x_{K−1}，对 i<K−1 满足 2^(aᵢ)x_{i+1}=3xᵢ+1，aᵢ 为正整数。设 m≥1 为整数下界，M 为实际最大值，M≤K² 且 M^200≤m^200 K^7。令 b 计 aᵢ≥3 的边，E=∑max(aᵢ−2,0)。给定实数 0<C<0.0032 K^(57/200000)，假设此弧若有 50E<K 就有 K−0.89b log₂M≤C M^0.49284(M/m)^0.401。证明 2^(14K)<K^(25b)。",
+      "en": "[Difficulty: hard] Take K>1 distinct positive odd x₀,…,x_{K−1} with 2^(aᵢ)x_{i+1}=3xᵢ+1 for integers aᵢ≥1 on i<K−1. Let m≥1 be an integer lower bound and M the maximum, M≤K² and M^200≤m^200 K^7. Let b count edges with aᵢ≥3 and set E=∑max(aᵢ−2,0). For real 0<C<0.0032 K^(57/200000) assume on this arc that 50E<K implies K−0.89b log₂M≤C M^0.49284(M/m)^0.401. Prove 2^(14K)<K^(25b)."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-arc-first-dip": {
+    "module": "Conjectures.Collatz.ArcFirstDip",
+    "theorem": "Conjectures.Collatz.ArcFirstDip",
+    "sha256": "fb266a4e9b357a3ff784c54ef39e8fa3fadeda7f18af4a4fbe35d495b547c90d",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ArcFirstDip.lean#L5",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ArcFirstDip.lean",
+    "statement": "by\n  classical\n  exact (let run : ℕ → ℕ → ℕ → ℕ → ℕ → Prop := fun q p z u v =>\n      0 < u ∧ 0 < v ∧ q % 4 = 3 ∧ p % 8 = 1 ∧ 1 < p ∧ z % 4 = 3 ∧\n      2 ^ u * (p + 1) = 3 ^ u * (q + 1) ∧\n      4 ^ v * (z - 1) = 3 ^ v * (p - 1);\n    let path : ℕ → (ℕ → ℕ) → (ℕ → ℕ) → (ℕ → ℕ) → (ℕ → ℕ) → Prop :=\n      fun r Q P u v => ∀ i : ℕ, i < r → run (Q i) (P i) (Q (i + 1)) (u i) (v i);\n    let R : (ℕ → ℕ) → (ℕ → ℕ) → ℕ → ℕ → ℕ :=\n      fun u v s t => ∑ i ∈ Finset.Ico s t, (u i + v i);\n    let S : (ℕ → ℕ) → (ℕ → ℕ) → ℕ → ℕ → ℕ :=\n      fun u v s t => ∑ i ∈ Finset.Ico s t, (u i + 2 * v i);\n    ∀ (r : ℕ) (Q P u v : ℕ → ℕ), 0 < r →\n      path r Q P u v → Q r = Q 0 → (∀ j : ℕ, 0 < j → j < r → Q 0 < Q j) →\n      (∃ i : ℕ, 0 < i ∧ i ≤ r ∧ (3 : ℕ) ^ R u v 0 i < 2 ^ S u v 0 i ∧\n        ∀ j : ℕ, 0 < j → j < i → (2 : ℕ) ^ S u v 0 j < 3 ^ R u v 0 j) ∧\n      (∀ j : ℕ, j < r → (3 : ℕ) ^ R u v j r < 2 ^ S u v j r))",
+    "statement_sha256": "5ce6026129e3a0091b44c2101ca402b01d491214d26d899c8144f03091c3928f",
+    "route_id": "collatz-arc",
+    "role": "lemma",
+    "plain_statement": {
+      "zh": "【难度：中等】从正整数谷 Q₀ 沿 r≥1 段回到 Qᵣ=Q₀，中间各谷更高。每段的两谷为自然数 q,z≡3 模 4，整数峰 p>1 且 p≡1 模 8，正整数步数 u,v 满足 2^u(p+1)=3^u(q+1)、4^v(z−1)=3^v(p−1)。连续整段的斜率为各段 3^(u+v)/2^(u+2v) 的乘积。证明有某个 1≤i≤r，使前 i 段的斜率小于 1，此前每个非空前缀的斜率都大于 1。每个非空后缀的正向斜率也都小于 1。",
+      "en": "[Difficulty: medium] Take r≥1 runs returning to Q₀ with higher internal troughs. Each has natural troughs q,z≡3 mod 4, peak p>1 with p≡1 mod 8 and positive integers u,v with 2^u(p+1)=3^u(q+1), 4^v(z−1)=3^v(p−1). Slopes are products of 3^(u+v)/2^(u+2v) over runs. Prove some nonempty prefix has slope <1 with all shorter nonempty prefixes >1, and every nonempty suffix has forward slope <1."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-arc-assembly": {
+    "module": "Conjectures.Collatz.ArcAssembly",
+    "theorem": "Conjectures.Collatz.ArcAssembly",
+    "sha256": "3f6cdc7f8e270307a4ecc4676d408ef51cfd13f1f1965744233a630c681c1322",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ArcAssembly.lean#L3",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ArcAssembly.lean",
+    "statement": "by\n  classical\n  exact ((let seg : ℕ → (ℕ → ℕ) → (ℕ → ℕ) → Prop := fun n x a =>\n      (∀ i : ℕ, i ≤ n → x i % 2 = 1) ∧\n      (∀ i : ℕ, i < n → 0 < a i ∧ 2 ^ a i * x (i + 1) = 3 * x i + 1);\n    let cyc : ℕ → (ℕ → ℕ) → (ℕ → ℕ) → Prop := fun K x a =>\n      0 < K ∧ seg K x a ∧ x K = x 0 ∧ Set.InjOn x (Set.Iio K) ∧\n      (∀ i : ℕ, i < K → 1 < x i ∧ a i ≤ 2);\n    let M : ℕ → (ℕ → ℕ) → ℕ := fun K x => (Finset.range K).sup x;\n    ∀ (K : ℕ) (x a : ℕ → ℕ), cyc K x a → M K x ≤ K ^ 2) →\n    let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; let seg : ℕ → (ℕ → ℕ) → (ℕ → ℕ) → Prop := fun n x a =>\n      (∀ i : ℕ, i ≤ n → x i % 2 = 1) ∧\n      (∀ i : ℕ, i < n → 0 < a i ∧ 2 ^ a i * x (i + 1) = 3 * x i + 1);\n    let arc : ℕ → (ℕ → ℕ) → (ℕ → ℕ) → Prop := fun K x a =>\n      0 < K ∧ seg (K - 1) x a ∧ Set.InjOn x (Set.Iio K);\n    let cyc : ℕ → (ℕ → ℕ) → (ℕ → ℕ) → Prop := fun K x a =>\n      0 < K ∧ seg K x a ∧ x K = x 0 ∧ Set.InjOn x (Set.Iio K) ∧\n      (∀ i : ℕ, i < K → 1 < x i ∧ a i ≤ 2);\n    let E : ℕ → (ℕ → ℕ) → ℕ := fun K a => ∑ i ∈ Finset.range (K - 1), (a i - 2);\n    let M : ℕ → (ℕ → ℕ) → ℕ := fun K x => (Finset.range K).sup x;\n    let bulk : ℕ → ℝ → Prop := fun N C =>\n      ∀ (K : ℕ) (x a : ℕ → ℕ), N ≤ K → arc K x a → M K x ≤ K ^ 2 →\n      100 * E K a ≤ K →\n      (K : ℝ) ≤ C * (M K x : ℝ) ^\n        ((49284 : ℝ) / 100000 + 16 * (888 / 1000) * (E K a : ℝ) / K);\n    ∀ (N : ℕ) (C : ℝ),\n      0 < N → 0 < C → bulk N C → C < (N : ℝ) ^ ((7 : ℝ) / 62500) →\n      (∀ t n : ℕ, 2 < t → t ≤ 4 ^ N → 0 < n → n ≤ 2 * N → Tn n t ≠ t) →\n      ¬ ∃ (K : ℕ) (x a : ℕ → ℕ), cyc K x a)",
+    "statement_sha256": "ee260f7414957166c8d6de8034851f48032747f749a4eaddc5a003eda225e303",
+    "route_id": "collatz-arc",
+    "role": "conditional",
+    "plain_statement": {
+      "zh": "【难度：中等】令弧由 K≥1 个互异正奇点组成，边 x→y 满足 2^a y=3x+1，a 为正整数。记 M 为最大点，E 为 K−1 条边上 max(a−2,0) 的总和。二值圈要求所有点大于 1，加回末点到首点的边，且每条边 a≤2。假设所有二值圈均有 M≤K²。设整数 N≥1，实数 0<C<N^(7/62500)，所有 K≥N、M≤K²、100E≤K 的弧均有 K≤C M^(0.49284+16·0.888E/K)。快捷映射偶取 x/2，奇取 (3x+1)/2。若无整数 2<t≤4^N 在 1 至 2N 步内返回自身，证明没有二值圈。",
+      "en": "[Difficulty: medium] Arcs have K≥1 distinct positive odd sites, maximum M, edges 2^a y=3x+1 with integers a≥1 and E=∑max(a−2,0) on K−1 edges. Binary cycles close, all sites >1 and all a≤2. Assume binary cycles have M≤K². Fix integer N≥1, real 0<C<N^(7/62500). Assume K≤C M^(0.49284+16·0.888E/K) on arcs with K≥N, M≤K², 100E≤K. If no integer 2<t≤4^N returns in 1…2N steps (even x/2, odd (3x+1)/2), exclude binary cycles."
+    },
+    "proof_imports": []
+  },
+  "L-collatz-arc-shortcut": {
+    "module": "Conjectures.Collatz.ArcShortcut",
+    "theorem": "Conjectures.Collatz.ArcShortcut",
+    "sha256": "bb1359a04b9c4e3aa37f3165437f59115af055f5af2de9e0213a9484d69b2c93",
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ArcShortcut.lean#L156",
+    "raw_url": "https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/125cee62b7a526052283fb47d7729e8fd3586486/lean/Conjectures/Collatz/ArcShortcut.lean",
+    "statement": "by\n  classical\n  exact ((let seg : ℕ → (ℕ → ℕ) → (ℕ → ℕ) → Prop := fun n x a =>\n      (∀ i : ℕ, i ≤ n → x i % 2 = 1) ∧\n      (∀ i : ℕ, i < n → 0 < a i ∧ 2 ^ a i * x (i + 1) = 3 * x i + 1);\n    let cyc : ℕ → (ℕ → ℕ) → (ℕ → ℕ) → Prop := fun K x a =>\n      0 < K ∧ seg K x a ∧ x K = x 0 ∧ Set.InjOn x (Set.Iio K) ∧\n      (∀ i : ℕ, i < K → 1 < x i ∧ a i ≤ 2);\n    ¬ ∃ (K : ℕ) (x a : ℕ → ℕ), cyc K x a) →\n    let T : ℕ → ℕ := fun x => if x % 2 = 0 then x / 2 else (3 * x + 1) / 2; let Tn : ℕ → ℕ → ℕ := fun k x => Nat.rec (motive := fun _ => ℕ) x (fun _ y => T y) k; ∀ t n : ℕ, 2 < t → 0 < n → Tn n t = t →\n      ∃ i : ℕ, i < n ∧ Tn i t % 8 = 5)",
+    "statement_sha256": "b8e30a327c33d2283511c361bd476614956ab9f3262a9ec0e5f413f031b251a8",
+    "route_id": "collatz-arc",
+    "role": "conditional",
+    "plain_statement": {
+      "zh": "【难度：困难】定义快捷映射 T，偶数 x 变为 x/2，奇数 x 变为 (3x+1)/2。假定不存在任何 K≥1 个互异奇点组成的圈，其中所有奇点大于 1，且包括回边在内的每一步 x→y 都满足 2^a y=3x+1、a∈{1,2}。证明任意整数 t>2 若在 n>0 个快捷步后回到 t，则必有 0≤i<n，使第 i 步的状态除以 8 余 5。第 0 步指 t 本身，允许偶数起点，n 无须为最短周期。",
+      "en": "[Difficulty: hard] Let T send even x to x/2 and odd x to (3x+1)/2. Assume no cycle of K≥1 distinct odd sites above 1 has 2^a y=3x+1 with a∈{1,2} on every edge x→y including closure. Show that if any integer t>2 returns to t after n>0 steps of T, some state at 0≤i<n is 5 modulo 8. Time 0 is t. Even starts and nonminimal returns are allowed."
+    },
+    "proof_imports": []
+  }
+}
